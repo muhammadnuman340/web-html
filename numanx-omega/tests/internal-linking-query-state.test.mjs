@@ -916,7 +916,6 @@ var INDEXABILITY_POLICY = {
     "/categories",
     "/formulas",
     "/calculator",
-    "/health",
     "/blog",
     "/about",
     "/sitemap",

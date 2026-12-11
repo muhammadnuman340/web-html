@@ -17,44 +17,45 @@ import { getAllCategories } from '../src/engine/converter'
 import { categoryContent } from '../src/engine/categoryContent'
 import { guideContent } from '../src/engine/guideContent'
 import { BLOG_POSTS } from '../src/data/blogPosts'
+import { lastmodFor } from '../src/config/sitemapLastmod'
 
 export interface SitemapEntry {
   loc: string
-  priority: string
-  changefreq: string
+  /** YYYY-MM-DD; Google ignores priority and changefreq, so only lastmod is emitted. */
+  lastmod: string
 }
 
 export function generateSitemapEntries(): SitemapEntry[] {
   const entries: SitemapEntry[] = []
   const seenUrls = new Set<string>()
 
-  const add = (routePath: string, priority: string, changefreq: string) => {
+  const add = (routePath: string, ownDate?: string) => {
     if (!isIndexablePath(routePath)) return
     const canonical = canonicalUrl(routePath)
     if (!seenUrls.has(canonical)) {
       seenUrls.add(canonical)
-      entries.push({ loc: canonical, priority, changefreq })
+      entries.push({ loc: canonical, lastmod: lastmodFor(routePath, ownDate) })
     }
   }
 
   // 1. Core High-Value Indexable Routes
-  add('/', '1.0', 'daily')
-  add('/converter', '0.9', 'daily')
-  add('/categories', '0.9', 'weekly')
-  add('/formulas', '0.7', 'weekly')
-  add('/calculator', '0.7', 'daily')
-  add('/blog', '0.7', 'weekly')
-  add('/guides', '0.8', 'weekly')
-  add('/about', '0.6', 'monthly')
-  add('/sitemap', '0.5', 'weekly')
-  add('/contact', '0.4', 'yearly')
-  add('/privacy', '0.3', 'yearly')
-  add('/terms', '0.3', 'yearly')
+  add('/')
+  add('/converter')
+  add('/categories')
+  add('/formulas')
+  add('/calculator')
+  add('/blog')
+  add('/guides')
+  add('/about')
+  add('/sitemap')
+  add('/contact')
+  add('/privacy')
+  add('/terms')
 
   // 2. 24 Canonical Category Landing Routes
   const categories = getAllCategories()
   for (const cat of categories) {
-    add(`/convert/${cat.id}`, '0.85', 'weekly')
+    add(`/convert/${cat.id}`)
   }
 
   // 3. Curated High-Volume Pairs (Strategy B: avoiding 1,800+ thin permutations)
@@ -67,7 +68,7 @@ export function generateSitemapEntries(): SitemapEntry[] {
         const toSlug = cleanSlug(pair.to)
         if (fromSlug && toSlug) {
           const pairParam = `${fromSlug}-to-${toSlug}`
-          add(`/convert/${cat.id}/${pairParam}`, '0.75', 'monthly')
+          add(`/convert/${cat.id}/${pairParam}`)
         }
       }
     }
@@ -76,14 +77,14 @@ export function generateSitemapEntries(): SitemapEntry[] {
   // 4. Educational Guides
   for (const guide of Object.values(guideContent)) {
     if (guide.slug) {
-      add(`/guides/${guide.slug}`, '0.8', 'monthly')
+      add(`/guides/${guide.slug}`)
     }
   }
 
   // 5. Blog Posts
   for (const post of BLOG_POSTS) {
     if (post.slug) {
-      add(`/blog/${post.slug}`, '0.7', 'monthly')
+      add(`/blog/${post.slug}`, post.date)
     }
   }
 
@@ -97,7 +98,7 @@ export function buildSitemapXml(entries: SitemapEntry[]): string {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...entries.map(
-      e => `  <url><loc>${e.loc}</loc><priority>${e.priority}</priority><changefreq>${e.changefreq}</changefreq></url>`
+      e => `  <url><loc>${e.loc}</loc><lastmod>${e.lastmod}</lastmod></url>`
     ),
     '</urlset>',
     '',

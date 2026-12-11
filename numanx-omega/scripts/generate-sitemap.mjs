@@ -713,7 +713,6 @@ var INDEXABILITY_POLICY = {
     "/categories",
     "/formulas",
     "/calculator",
-    "/health",
     "/blog",
     "/about",
     "/sitemap",
@@ -1783,33 +1782,44 @@ var BLOG_POSTS = [
   }
 ];
 
+// src/config/sitemapLastmod.ts
+var SITE_CONTENT_UPDATED = "2026-11-23";
+var ROUTE_LASTMOD = {};
+var ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+function lastmodFor(routePath, ownDate) {
+  const candidates = [SITE_CONTENT_UPDATED, ROUTE_LASTMOD[routePath], ownDate].filter(
+    (d) => typeof d === "string" && ISO_DATE.test(d)
+  );
+  return candidates.sort().at(-1);
+}
+
 // scripts/generate-sitemap.ts
 function generateSitemapEntries() {
   const entries = [];
   const seenUrls = /* @__PURE__ */ new Set();
-  const add = (routePath, priority, changefreq) => {
+  const add = (routePath, ownDate) => {
     if (!isIndexablePath(routePath)) return;
     const canonical = canonicalUrl(routePath);
     if (!seenUrls.has(canonical)) {
       seenUrls.add(canonical);
-      entries.push({ loc: canonical, priority, changefreq });
+      entries.push({ loc: canonical, lastmod: lastmodFor(routePath, ownDate) });
     }
   };
-  add("/", "1.0", "daily");
-  add("/converter", "0.9", "daily");
-  add("/categories", "0.9", "weekly");
-  add("/formulas", "0.7", "weekly");
-  add("/calculator", "0.7", "daily");
-  add("/blog", "0.7", "weekly");
-  add("/guides", "0.8", "weekly");
-  add("/about", "0.6", "monthly");
-  add("/sitemap", "0.5", "weekly");
-  add("/contact", "0.4", "yearly");
-  add("/privacy", "0.3", "yearly");
-  add("/terms", "0.3", "yearly");
+  add("/");
+  add("/converter");
+  add("/categories");
+  add("/formulas");
+  add("/calculator");
+  add("/blog");
+  add("/guides");
+  add("/about");
+  add("/sitemap");
+  add("/contact");
+  add("/privacy");
+  add("/terms");
   const categories = getAllCategories();
   for (const cat of categories) {
-    add(`/convert/${cat.id}`, "0.85", "weekly");
+    add(`/convert/${cat.id}`);
   }
   for (const cat of categories) {
     const content = categoryContent[cat.id];
@@ -1820,19 +1830,19 @@ function generateSitemapEntries() {
         const toSlug = cleanSlug(pair.to);
         if (fromSlug && toSlug) {
           const pairParam = `${fromSlug}-to-${toSlug}`;
-          add(`/convert/${cat.id}/${pairParam}`, "0.75", "monthly");
+          add(`/convert/${cat.id}/${pairParam}`);
         }
       }
     }
   }
   for (const guide of Object.values(guideContent)) {
     if (guide.slug) {
-      add(`/guides/${guide.slug}`, "0.8", "monthly");
+      add(`/guides/${guide.slug}`);
     }
   }
   for (const post of BLOG_POSTS) {
     if (post.slug) {
-      add(`/blog/${post.slug}`, "0.7", "monthly");
+      add(`/blog/${post.slug}`, post.date);
     }
   }
   entries.sort((a, b) => a.loc.localeCompare(b.loc));
@@ -1843,7 +1853,7 @@ function buildSitemapXml(entries) {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...entries.map(
-      (e) => `  <url><loc>${e.loc}</loc><priority>${e.priority}</priority><changefreq>${e.changefreq}</changefreq></url>`
+      (e) => `  <url><loc>${e.loc}</loc><lastmod>${e.lastmod}</lastmod></url>`
     ),
     "</urlset>",
     ""

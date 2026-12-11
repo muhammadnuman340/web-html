@@ -10,6 +10,7 @@
  * 4. Valid JSON-LD (all <script type="application/ld+json"> parse without error)
  * 5. Category pages (/convert/:id): contains a <table> element
  * 6. Content quality & integrity gates (no undefined, NaN, [object Object], unreplaced placeholders, tour or error-boundary text)
+ * 7. No sitemap URL or internal link redirects: no trailing slash, no .html, no _redirects 301 source (exact or splat)
  *
  * Diagnostic Reports (reported without failing build):
  * - Duplicate titles across routes
@@ -39,6 +40,31 @@ if (urls.length === 0) {
 
 console.log(`\n🔍 Verifying ${urls.length} prerendered routes against SSG invariants...`)
 
+// -------------------------------------------------------------
+// _redirects: 301 sources (exact and splat) and 200 SPA rewrites
+// -------------------------------------------------------------
+const redirectsContent = fs.readFileSync(path.join(process.cwd(), 'public/_redirects'), 'utf8')
+const alias301s = new Set<string>()
+const alias301Prefixes: string[] = []
+const spaRewrites = new Set<string>()
+
+for (const line of redirectsContent.split(/\r?\n/)) {
+  const trimmed = line.trim()
+  if (!trimmed || trimmed.startsWith('#')) continue
+  const parts = trimmed.split(/\s+/)
+  if (parts.length >= 3) {
+    if (parts[2] === '301' || parts[2] === '302' || parts[2] === '308') {
+      if (parts[0].endsWith('/*')) alias301Prefixes.push(parts[0].slice(0, -1))
+      else alias301s.add(parts[0])
+    } else if (parts[2] === '200') spaRewrites.add(parts[0])
+  }
+}
+
+/** True when Cloudflare Pages would answer this path with a redirect from _redirects. */
+function isRedirectSource(urlPath: string): boolean {
+  return alias301s.has(urlPath) || alias301Prefixes.some(prefix => urlPath.startsWith(prefix))
+}
+
 interface Failure {
   url: string
   routePath: string
@@ -64,6 +90,20 @@ for (const url of urls) {
   const filePath = (routePath === '/' || routePath === '')
     ? path.join(distDir, 'index.html')
     : path.join(distDir, `${cleanRoute}.html`)
+
+  // Invariant 0: Sitemap URL must not redirect (Search Console "Page with redirect")
+  if (routePath !== '/' && routePath.endsWith('/')) {
+    failures.push({ url, routePath, reason: 'Sitemap URL has a trailing slash; Cloudflare Pages redirects it' })
+    continue
+  }
+  if (routePath.endsWith('.html')) {
+    failures.push({ url, routePath, reason: 'Sitemap URL ends in .html; Cloudflare Pages redirects it' })
+    continue
+  }
+  if (isRedirectSource(routePath)) {
+    failures.push({ url, routePath, reason: 'Sitemap URL is a redirect source in public/_redirects' })
+    continue
+  }
 
   // Invariant 1: File exists on disk
   if (!fs.existsSync(filePath)) {
@@ -276,19 +316,6 @@ if (!fs.existsSync(notFoundPath)) {
 // -------------------------------------------------------------
 // Invariant check: Comprehensive Internal Link Crawl across dist/
 // -------------------------------------------------------------
-const redirectsContent = fs.readFileSync(path.join(process.cwd(), 'public/_redirects'), 'utf8')
-const alias301s = new Set<string>()
-const spaRewrites = new Set<string>()
-
-for (const line of redirectsContent.split(/\r?\n/)) {
-  const trimmed = line.trim()
-  if (!trimmed || trimmed.startsWith('#')) continue
-  const parts = trimmed.split(/\s+/)
-  if (parts.length >= 3) {
-    if (parts[2] === '301') alias301s.add(parts[0])
-    else if (parts[2] === '200') spaRewrites.add(parts[0])
-  }
-}
 
 const distHtmlFiles: string[] = []
 function collectHtml(dir: string) {
@@ -329,7 +356,7 @@ for (const fPath of distHtmlFiles) {
     }
 
     // Check 3: Points to an alias that 301s
-    if (alias301s.has(urlPath) || urlPath.startsWith('/category/')) {
+    if (isRedirectSource(urlPath)) {
       linkFailures.push({ file: relFile, href: rawHref, reason: `Link points to 301 redirect alias: ${rawHref}` })
       continue
     }

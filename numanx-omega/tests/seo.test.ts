@@ -27,6 +27,7 @@ import {
 } from '../src/config/site'
 import { getAllCategories } from '../src/engine/converter'
 import { generateSitemapEntries, buildSitemapXml } from '../scripts/generate-sitemap'
+import { SITE_CONTENT_UPDATED } from '../src/config/sitemapLastmod'
 import { SystemLabels } from '../src/types'
 import { Categories } from '../src/engine/categories'
 import { findUnit, getPairEditorial } from '../src/config/pairEditorial'
@@ -233,6 +234,37 @@ describe('SEO Architecture: XML Sitemap Generator', () => {
         !locs.includes(aliasUrl),
         `Sitemap must not contain compatibility alias URL: ${aliasUrl}`
       )
+    }
+  })
+
+  it('emits only loc and a real YYYY-MM-DD lastmod (no priority/changefreq)', () => {
+    const entries = generateSitemapEntries()
+    for (const e of entries) {
+      assert.match(e.lastmod, /^\d{4}-\d{2}-\d{2}$/, `Bad lastmod for ${e.loc}: ${e.lastmod}`)
+      assert.ok(!Number.isNaN(Date.parse(e.lastmod)), `Unparseable lastmod for ${e.loc}`)
+      assert.ok(e.lastmod >= SITE_CONTENT_UPDATED, `lastmod older than the site-wide date for ${e.loc}`)
+    }
+    const xml = buildSitemapXml(entries)
+    assert.ok(!xml.includes('<priority>'), 'Sitemap must not emit <priority>')
+    assert.ok(!xml.includes('<changefreq>'), 'Sitemap must not emit <changefreq>')
+    assert.equal((xml.match(/<lastmod>/g) || []).length, entries.length)
+  })
+
+  it('contains no URL that _redirects sends elsewhere (exact or splat source)', () => {
+    const redirects = fs.readFileSync(path.join(process.cwd(), 'public/_redirects'), 'utf8')
+    const exact = new Set<string>()
+    const prefixes: string[] = []
+    for (const line of redirects.split(/\r?\n/)) {
+      const parts = line.trim().split(/\s+/)
+      if (parts.length < 3 || parts[0].startsWith('#') || !/^30[1278]$/.test(parts[2])) continue
+      if (parts[0].endsWith('/*')) prefixes.push(parts[0].slice(0, -1))
+      else exact.add(parts[0])
+    }
+    for (const e of generateSitemapEntries()) {
+      const p = new URL(e.loc).pathname
+      assert.ok(!exact.has(p) && !prefixes.some(pre => p.startsWith(pre)), `Sitemap URL redirects: ${e.loc}`)
+      assert.ok(p === '/' || !p.endsWith('/'), `Sitemap URL has trailing slash: ${e.loc}`)
+      assert.ok(!p.endsWith('.html'), `Sitemap URL ends in .html: ${e.loc}`)
     }
   })
 

@@ -16,6 +16,24 @@ if (urls.length === 0) {
 }
 console.log(`
 \u{1F50D} Verifying ${urls.length} prerendered routes against SSG invariants...`);
+var redirectsContent = fs.readFileSync(path.join(process.cwd(), "public/_redirects"), "utf8");
+var alias301s = /* @__PURE__ */ new Set();
+var alias301Prefixes = [];
+var spaRewrites = /* @__PURE__ */ new Set();
+for (const line of redirectsContent.split(/\r?\n/)) {
+  const trimmed = line.trim();
+  if (!trimmed || trimmed.startsWith("#")) continue;
+  const parts = trimmed.split(/\s+/);
+  if (parts.length >= 3) {
+    if (parts[2] === "301" || parts[2] === "302" || parts[2] === "308") {
+      if (parts[0].endsWith("/*")) alias301Prefixes.push(parts[0].slice(0, -1));
+      else alias301s.add(parts[0]);
+    } else if (parts[2] === "200") spaRewrites.add(parts[0]);
+  }
+}
+function isRedirectSource(urlPath) {
+  return alias301s.has(urlPath) || alias301Prefixes.some((prefix) => urlPath.startsWith(prefix));
+}
 var failures = [];
 var titles = /* @__PURE__ */ new Map();
 var metaDescriptions = /* @__PURE__ */ new Map();
@@ -31,6 +49,18 @@ for (const url of urls) {
   }
   const cleanRoute = routePath.replace(/^\/+/, "").replace(/\/+$/, "");
   const filePath = routePath === "/" || routePath === "" ? path.join(distDir, "index.html") : path.join(distDir, `${cleanRoute}.html`);
+  if (routePath !== "/" && routePath.endsWith("/")) {
+    failures.push({ url, routePath, reason: "Sitemap URL has a trailing slash; Cloudflare Pages redirects it" });
+    continue;
+  }
+  if (routePath.endsWith(".html")) {
+    failures.push({ url, routePath, reason: "Sitemap URL ends in .html; Cloudflare Pages redirects it" });
+    continue;
+  }
+  if (isRedirectSource(routePath)) {
+    failures.push({ url, routePath, reason: "Sitemap URL is a redirect source in public/_redirects" });
+    continue;
+  }
   if (!fs.existsSync(filePath)) {
     failures.push({ url, routePath, reason: `Prerender file missing on disk: ${filePath}` });
     continue;
@@ -199,18 +229,6 @@ if (!fs.existsSync(notFoundPath)) {
     failures.push({ url: "/404.html", routePath: "/404.html", reason: "dist/404.html must specify noindex" });
   }
 }
-var redirectsContent = fs.readFileSync(path.join(process.cwd(), "public/_redirects"), "utf8");
-var alias301s = /* @__PURE__ */ new Set();
-var spaRewrites = /* @__PURE__ */ new Set();
-for (const line of redirectsContent.split(/\r?\n/)) {
-  const trimmed = line.trim();
-  if (!trimmed || trimmed.startsWith("#")) continue;
-  const parts = trimmed.split(/\s+/);
-  if (parts.length >= 3) {
-    if (parts[2] === "301") alias301s.add(parts[0]);
-    else if (parts[2] === "200") spaRewrites.add(parts[0]);
-  }
-}
 var distHtmlFiles = [];
 function collectHtml(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -241,7 +259,7 @@ for (const fPath of distHtmlFiles) {
       linkFailures.push({ file: relFile, href: rawHref, reason: `Link has forbidden .html extension: ${rawHref}` });
       continue;
     }
-    if (alias301s.has(urlPath) || urlPath.startsWith("/category/")) {
+    if (isRedirectSource(urlPath)) {
       linkFailures.push({ file: relFile, href: rawHref, reason: `Link points to 301 redirect alias: ${rawHref}` });
       continue;
     }
