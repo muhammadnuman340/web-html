@@ -243,8 +243,6 @@ Full Agent Documentation: ${DEFAULT_SITE_URL}/llms-full.txt
 - [Cooking](${canonicalUrl('/convert/cooking')}): Cups, tablespoons, teaspoons, fluid ounces, milliliters, grams (ingredient-aware).
 - [Textile & Yarn Count](${canonicalUrl('/convert/textile')}): Tex, denier, cotton count (Ne), worsted count, metric count (Nm), oz/yd², and momme.
 - [Astronomy](${canonicalUrl('/convert/astronomy')}): Astronomical units (au), light-years, parsecs, kilometers, miles.
-- [Number Base & Radix](${canonicalUrl('/convert/number-base')}): Binary, octal, decimal, hexadecimal, BCD, Gray code, and two's complement.
-- [IEEE-754 Floating-Point](${canonicalUrl('/convert/ieee-754')}): Half (FP16), single (FP32), double (FP64), and hexadecimal float bitfield inspection.
 - [South Asian Numbering](${canonicalUrl('/convert/pk-numbering')}): Hazar, Lakh, Crore, Arab, Kharab, and Million/Billion 2,2,3 grouping.
 - [Statistics & Odds](${canonicalUrl('/convert/statistics')}): Z-score, percentiles, two-tailed p-values, decimal odds, fractional odds, and American moneyline.
 - [Matrix & Array Formats](${canonicalUrl('/convert/matrix-format')}): CSV grids, LaTeX bmatrix/pmatrix, Python NumPy, MATLAB, and JSON 2D arrays.

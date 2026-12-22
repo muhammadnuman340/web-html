@@ -33,9 +33,9 @@ function approxEqual(actual: number | null, expected: number, tolerance = 1e-4, 
 }
 
 describe('Task 2 & 3: Category Registry & Integrity', () => {
-  it('contains exactly 35 registered categories', () => {
-    assert.equal(Categories.length, 35)
-    assert.equal(getAllCategories().length, 35)
+  it('contains exactly 33 registered categories', () => {
+    assert.equal(Categories.length, 33)
+    assert.equal(getAllCategories().length, 33)
   })
 
   it('guarantees unique category IDs across the entire registry', () => {
@@ -293,8 +293,6 @@ describe('Task 13: Universal Category Coverage — All 24 Categories Tested', ()
     { cat: 'illuminance', from: 'fc', to: 'lx', val: 1 },
     { cat: 'viscosity', from: 'cP', to: 'Pas', val: 1 },
     { cat: 'typography', from: 'px', to: 'pt', val: 16 },
-    { cat: 'number-base', from: 'dec', to: 'bin', val: 42 },
-    { cat: 'ieee-754', from: 'dec_real', to: 'dec_real', val: 3.14159 },
     { cat: 'pk-numbering', from: 'lakh', to: 'ones', val: 1 },
     { cat: 'statistics', from: 'prob_pct', to: 'dec_odds', val: 50 },
     { cat: 'matrix-format', from: 'csv', to: 'csv', val: 1 },
@@ -302,8 +300,8 @@ describe('Task 13: Universal Category Coverage — All 24 Categories Tested', ()
     { cat: 'pk-gpa', from: 'percentage', to: 'hec_gpa4', val: 85 },
   ]
 
-  it('guarantees test execution for every one of the 35 registered categories', () => {
-    assert.equal(categoryTestCases.length, 35)
+  it('guarantees test execution for every one of the 33 registered categories', () => {
+    assert.equal(categoryTestCases.length, 33)
     for (const tc of categoryTestCases) {
       const res = convert(tc.val, tc.cat, tc.from, tc.to)
       assert.notEqual(res, null, `Category ${tc.cat} failed conversion from ${tc.from} to ${tc.to}`)

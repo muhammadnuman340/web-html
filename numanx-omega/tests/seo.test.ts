@@ -73,10 +73,10 @@ describe('SEO Architecture: Canonical URL & Alias Resolution', () => {
     assert.equal(canonicalUrl('/convert/length/meter-to-feet'), `${origin}/convert/length/meter-to-feet`)
   })
 
-  it('resolves canonical category routes to /convert/:id for all 35 categories', () => {
+  it('resolves canonical category routes to /convert/:id for all 33 categories', () => {
     const origin = getSiteUrl()
     const categories = getAllCategories()
-    assert.equal(categories.length, 35)
+    assert.equal(categories.length, 33)
 
     for (const cat of categories) {
       const canonical = canonicalUrl(`/convert/${cat.id}`)
@@ -195,7 +195,7 @@ describe('SEO Architecture: XML Sitemap Generator', () => {
     assert.ok(xml.trimEnd().endsWith('</urlset>'))
   })
 
-  it('includes all 35 canonical category URLs', () => {
+  it('includes all 33 canonical category URLs', () => {
     const entries = generateSitemapEntries()
     const locs = new Set(entries.map(e => e.loc))
 

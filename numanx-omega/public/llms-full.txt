@@ -7,7 +7,7 @@
 - License: Creative Commons Attribution 4.0 International (CC BY 4.0)
 - Canonical XML Sitemap: https://converter.numanxstudio.com/sitemap.xml
 - Concise Agent Guide: https://converter.numanxstudio.com/llms.txt
-- Total Canonical Indexable Inventory: 241 URLs
+- Total Canonical Indexable Inventory: 226 URLs
 
 ## 1. System Architecture & Metrology Standards
 
@@ -31,7 +31,7 @@ All primary interactive features are accessed via deterministic canonical URLs:
 - **Universal Converter:** https://converter.numanxstudio.com/converter
   Unified converter interface with category dropdown, unit selectors, swap function, and dynamic formula display.
 - **Categories Directory:** https://converter.numanxstudio.com/categories
-  Full catalog of all 35 supported conversion categories with unit counts and measurement dimensions.
+  Full catalog of all 33 supported conversion categories with unit counts and measurement dimensions.
 - **Formula Explorer:** https://converter.numanxstudio.com/formulas
   Interactive directory of algebraic conversion formulas, dimensional scale factors, and mathematical definitions.
 - **Scientific Calculator:** https://converter.numanxstudio.com/calculator
@@ -49,9 +49,9 @@ All primary interactive features are accessed via deterministic canonical URLs:
 - **Terms of Use:** https://converter.numanxstudio.com/terms
   Accuracy, third-party price data, acceptable use and CC BY 4.0 content licensing.
 
-## 3. Supported Measurement Categories (35 Categories)
+## 3. Supported Measurement Categories (33 Categories)
 
-Omega X Converter provides complete unit coverage across 35 distinct physical and financial domains:
+Omega X Converter provides complete unit coverage across 33 distinct physical and financial domains:
 
 ### Length (`length`)
 - **Canonical URL:** https://converter.numanxstudio.com/convert/length
@@ -221,18 +221,6 @@ Omega X Converter provides complete unit coverage across 35 distinct physical an
 - **Registered Units (8):** Pixel (px), Point (pt), Millimeter (mm), Pica (pica), Root EM (rem), EM (em), Centimeter (cm), Inch (in)
 - **Description:** Deterministic measurement conversions for typography.
 
-### Number Base (`number-base`)
-- **Canonical URL:** https://converter.numanxstudio.com/convert/number-base
-- **Base Reference Unit:** Decimal (Base 10)
-- **Registered Units (8):** Decimal (Base 10) (dec), Binary (Base 2) (bin), Octal (Base 8) (oct), Hexadecimal (Base 16) (hex), Base 32 (base32), Base 36 (base36), BCD (8421 Binary Coded) (bcd), Gray Code (Reflected Binary) (gray)
-- **Description:** Deterministic measurement conversions for number base.
-
-### IEEE-754 Float (`ieee-754`)
-- **Canonical URL:** https://converter.numanxstudio.com/convert/ieee-754
-- **Base Reference Unit:** Decimal Real Number
-- **Registered Units (5):** Decimal Real Number (dec_real), FP16 Half Precision (1-5-10) (fp16), FP32 Single Precision (1-8-23) (fp32), FP64 Double Precision (1-11-52) (fp64), Hexadecimal Float (0x...) (hex_float)
-- **Description:** Deterministic measurement conversions for ieee-754 float.
-
 ### South Asian Numbering (`pk-numbering`)
 - **Canonical URL:** https://converter.numanxstudio.com/convert/pk-numbering
 - **Base Reference Unit:** Units / Ones
@@ -263,7 +251,7 @@ Omega X Converter provides complete unit coverage across 35 distinct physical an
 - **Registered Units (6):** Percentage Marks (%) (percentage), HEC 4.00 Scale CGPA (hec_gpa4), 5.00 Scale CGPA (gpa5), Matric / FSc Marks (Out of 1100) (matric_fsc1100), Matric / FSc Marks (Out of 1200) (matric_fsc1200), MDCAT / ECAT Aggregate (%) (mdcat_agg)
 - **Description:** Deterministic measurement conversions for hec gpa & marks.
 
-## 4. Curated Popular Conversion Pairs (186 Canonical Pairs)
+## 4. Curated Popular Conversion Pairs (173 Canonical Pairs)
 
 Each curated pair page provides route-specific editorial commentary, exact conversion formulas, step-by-step arithmetic examples, and reciprocal pair navigation:
 
@@ -847,167 +835,115 @@ Each curated pair page provides route-specific editorial commentary, exact conve
    - URL: https://converter.numanxstudio.com/convert/typography/pixel-to-point
    - Formula: Multiply Pixel by conversion factor to obtain Point.
 
-146. **Pixel to Root EM** (`typography`)
-   - URL: https://converter.numanxstudio.com/convert/typography/pixel-to-root-em
-   - Formula: Multiply Pixel by conversion factor to obtain Root EM.
-
-147. **bin to dec** (`number-base`)
-   - URL: https://converter.numanxstudio.com/convert/number-base/bin-to-dec
-   - Formula: Multiply bin by conversion factor to obtain dec.
-
-148. **dec to bin** (`number-base`)
-   - URL: https://converter.numanxstudio.com/convert/number-base/dec-to-bin
-   - Formula: Multiply dec by conversion factor to obtain bin.
-
-149. **hex to dec** (`number-base`)
-   - URL: https://converter.numanxstudio.com/convert/number-base/hex-to-dec
-   - Formula: Multiply hex by conversion factor to obtain dec.
-
-150. **dec to hex** (`number-base`)
-   - URL: https://converter.numanxstudio.com/convert/number-base/dec-to-hex
-   - Formula: Multiply dec by conversion factor to obtain hex.
-
-151. **bin to hex** (`number-base`)
-   - URL: https://converter.numanxstudio.com/convert/number-base/bin-to-hex
-   - Formula: Multiply bin by conversion factor to obtain hex.
-
-152. **hex to bin** (`number-base`)
-   - URL: https://converter.numanxstudio.com/convert/number-base/hex-to-bin
-   - Formula: Multiply hex by conversion factor to obtain bin.
-
-153. **dec to bcd** (`number-base`)
-   - URL: https://converter.numanxstudio.com/convert/number-base/dec-to-bcd
-   - Formula: Multiply dec by conversion factor to obtain bcd.
-
-154. **bin to gray** (`number-base`)
-   - URL: https://converter.numanxstudio.com/convert/number-base/bin-to-gray
-   - Formula: Multiply bin by conversion factor to obtain gray.
-
-155. **dec_real to fp32** (`ieee-754`)
-   - URL: https://converter.numanxstudio.com/convert/ieee-754/dec-real-to-fp32
-   - Formula: Multiply dec_real by conversion factor to obtain fp32.
-
-156. **fp32 to dec_real** (`ieee-754`)
-   - URL: https://converter.numanxstudio.com/convert/ieee-754/fp32-to-dec-real
-   - Formula: Multiply fp32 by conversion factor to obtain dec_real.
-
-157. **dec_real to fp64** (`ieee-754`)
-   - URL: https://converter.numanxstudio.com/convert/ieee-754/dec-real-to-fp64
-   - Formula: Multiply dec_real by conversion factor to obtain fp64.
-
-158. **hex_float to fp32** (`ieee-754`)
-   - URL: https://converter.numanxstudio.com/convert/ieee-754/hex-float-to-fp32
-   - Formula: Multiply hex_float by conversion factor to obtain fp32.
-
-159. **lakh to m_std** (`pk-numbering`)
+146. **lakh to m_std** (`pk-numbering`)
    - URL: https://converter.numanxstudio.com/convert/pk-numbering/lakh-to-m-std
    - Formula: Multiply lakh by conversion factor to obtain m_std.
 
-160. **m_std to lakh** (`pk-numbering`)
+147. **m_std to lakh** (`pk-numbering`)
    - URL: https://converter.numanxstudio.com/convert/pk-numbering/m-std-to-lakh
    - Formula: Multiply m_std by conversion factor to obtain lakh.
 
-161. **crore to m_std** (`pk-numbering`)
+148. **crore to m_std** (`pk-numbering`)
    - URL: https://converter.numanxstudio.com/convert/pk-numbering/crore-to-m-std
    - Formula: Multiply crore by conversion factor to obtain m_std.
 
-162. **m_std to crore** (`pk-numbering`)
+149. **m_std to crore** (`pk-numbering`)
    - URL: https://converter.numanxstudio.com/convert/pk-numbering/m-std-to-crore
    - Formula: Multiply m_std by conversion factor to obtain crore.
 
-163. **arab to b_std** (`pk-numbering`)
+150. **arab to b_std** (`pk-numbering`)
    - URL: https://converter.numanxstudio.com/convert/pk-numbering/arab-to-b-std
    - Formula: Multiply arab by conversion factor to obtain b_std.
 
-164. **crore to lakh** (`pk-numbering`)
+151. **crore to lakh** (`pk-numbering`)
    - URL: https://converter.numanxstudio.com/convert/pk-numbering/crore-to-lakh
    - Formula: Multiply crore by conversion factor to obtain lakh.
 
-165. **kharab to b_std** (`pk-numbering`)
+152. **kharab to b_std** (`pk-numbering`)
    - URL: https://converter.numanxstudio.com/convert/pk-numbering/kharab-to-b-std
    - Formula: Multiply kharab by conversion factor to obtain b_std.
 
-166. **hazar to lakh** (`pk-numbering`)
+153. **hazar to lakh** (`pk-numbering`)
    - URL: https://converter.numanxstudio.com/convert/pk-numbering/hazar-to-lakh
    - Formula: Multiply hazar by conversion factor to obtain lakh.
 
-167. **z_score to percentile** (`statistics`)
+154. **z_score to percentile** (`statistics`)
    - URL: https://converter.numanxstudio.com/convert/statistics/z-score-to-percentile
    - Formula: Multiply z_score by conversion factor to obtain percentile.
 
-168. **percentile to z_score** (`statistics`)
+155. **percentile to z_score** (`statistics`)
    - URL: https://converter.numanxstudio.com/convert/statistics/percentile-to-z-score
    - Formula: Multiply percentile by conversion factor to obtain z_score.
 
-169. **z_score to p_val_two** (`statistics`)
+156. **z_score to p_val_two** (`statistics`)
    - URL: https://converter.numanxstudio.com/convert/statistics/z-score-to-p-val-two
    - Formula: Multiply z_score by conversion factor to obtain p_val_two.
 
-170. **dec_odds to prob_pct** (`statistics`)
+157. **dec_odds to prob_pct** (`statistics`)
    - URL: https://converter.numanxstudio.com/convert/statistics/dec-odds-to-prob-pct
    - Formula: Multiply dec_odds by conversion factor to obtain prob_pct.
 
-171. **frac_odds to prob_pct** (`statistics`)
+158. **frac_odds to prob_pct** (`statistics`)
    - URL: https://converter.numanxstudio.com/convert/statistics/frac-odds-to-prob-pct
    - Formula: Multiply frac_odds by conversion factor to obtain prob_pct.
 
-172. **us_moneyline to prob_pct** (`statistics`)
+159. **us_moneyline to prob_pct** (`statistics`)
    - URL: https://converter.numanxstudio.com/convert/statistics/us-moneyline-to-prob-pct
    - Formula: Multiply us_moneyline by conversion factor to obtain prob_pct.
 
-173. **csv to latex_b** (`matrix-format`)
+160. **csv to latex_b** (`matrix-format`)
    - URL: https://converter.numanxstudio.com/convert/matrix-format/csv-to-latex-b
    - Formula: Multiply csv by conversion factor to obtain latex_b.
 
-174. **csv to numpy** (`matrix-format`)
+161. **csv to numpy** (`matrix-format`)
    - URL: https://converter.numanxstudio.com/convert/matrix-format/csv-to-numpy
    - Formula: Multiply csv by conversion factor to obtain numpy.
 
-175. **matlab to numpy** (`matrix-format`)
+162. **matlab to numpy** (`matrix-format`)
    - URL: https://converter.numanxstudio.com/convert/matrix-format/matlab-to-numpy
    - Formula: Multiply matlab by conversion factor to obtain numpy.
 
-176. **numpy to latex_b** (`matrix-format`)
+163. **numpy to latex_b** (`matrix-format`)
    - URL: https://converter.numanxstudio.com/convert/matrix-format/numpy-to-latex-b
    - Formula: Multiply numpy by conversion factor to obtain latex_b.
 
-177. **json_2d to csv** (`matrix-format`)
+164. **json_2d to csv** (`matrix-format`)
    - URL: https://converter.numanxstudio.com/convert/matrix-format/json-2d-to-csv
    - Formula: Multiply json_2d by conversion factor to obtain csv.
 
-178. **csv to latex_p** (`matrix-format`)
+165. **csv to latex_p** (`matrix-format`)
    - URL: https://converter.numanxstudio.com/convert/matrix-format/csv-to-latex-p
    - Formula: Multiply csv by conversion factor to obtain latex_p.
 
-179. **ppm to pct** (`scientific-notation`)
+166. **ppm to pct** (`scientific-notation`)
    - URL: https://converter.numanxstudio.com/convert/scientific-notation/ppm-to-pct
    - Formula: Multiply ppm by conversion factor to obtain pct.
 
-180. **pct to ppm** (`scientific-notation`)
+167. **pct to ppm** (`scientific-notation`)
    - URL: https://converter.numanxstudio.com/convert/scientific-notation/pct-to-ppm
    - Formula: Multiply pct by conversion factor to obtain ppm.
 
-181. **ppm to ppb** (`scientific-notation`)
+168. **ppm to ppb** (`scientific-notation`)
    - URL: https://converter.numanxstudio.com/convert/scientific-notation/ppm-to-ppb
    - Formula: Multiply ppm by conversion factor to obtain ppb.
 
-182. **dec_std to sci_micro** (`scientific-notation`)
+169. **dec_std to sci_micro** (`scientific-notation`)
    - URL: https://converter.numanxstudio.com/convert/scientific-notation/dec-std-to-sci-micro
    - Formula: Multiply dec_std by conversion factor to obtain sci_micro.
 
-183. **hec_gpa4 to percentage** (`pk-gpa`)
+170. **hec_gpa4 to percentage** (`pk-gpa`)
    - URL: https://converter.numanxstudio.com/convert/pk-gpa/hec-gpa4-to-percentage
    - Formula: Multiply hec_gpa4 by conversion factor to obtain percentage.
 
-184. **percentage to hec_gpa4** (`pk-gpa`)
+171. **percentage to hec_gpa4** (`pk-gpa`)
    - URL: https://converter.numanxstudio.com/convert/pk-gpa/percentage-to-hec-gpa4
    - Formula: Multiply percentage by conversion factor to obtain hec_gpa4.
 
-185. **gpa5 to hec_gpa4** (`pk-gpa`)
+172. **gpa5 to hec_gpa4** (`pk-gpa`)
    - URL: https://converter.numanxstudio.com/convert/pk-gpa/gpa5-to-hec-gpa4
    - Formula: Multiply gpa5 by conversion factor to obtain hec_gpa4.
 
-186. **matric_fsc1100 to percentage** (`pk-gpa`)
+173. **matric_fsc1100 to percentage** (`pk-gpa`)
    - URL: https://converter.numanxstudio.com/convert/pk-gpa/matric-fsc1100-to-percentage
    - Formula: Multiply matric_fsc1100 by conversion factor to obtain percentage.
 
@@ -1027,7 +963,7 @@ Comprehensive technical guides detailing unit origins, math shortcuts, and real-
 
 ### Binary, Hexadecimal & IEEE-754 Floating-Point Conversion Guide
 - **Canonical URL:** https://converter.numanxstudio.com/guides/binary-hex-ieee-754-guide
-- **Category:** number-base
+- **Category:** data
 - **Target Measurement System:** Master binary, hexadecimal, and IEEE-754 FP32/FP64 floating-point conversion. Step-by-step bitfield breakdowns: sign bit, biased exponent, and mantissa.
 
 ## 6. Technical Blog Articles (5 Articles)

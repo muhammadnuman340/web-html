@@ -55,7 +55,7 @@ export default function GuidePage() {
           {rel?.categoryName || (content.relatedCat.charAt(0).toUpperCase() + content.relatedCat.slice(1))}
         </Link>
         <span className="opacity-40">/</span>
-        <span className="text-[var(--primary)] font-medium">{rel?.pairLabel || content.slug}</span>
+        <span className="text-[var(--primary)] font-medium">{rel?.externalTools ? rel.title : rel?.pairLabel || content.slug}</span>
       </nav>
 
       {/* Masterclass Header */}
@@ -70,7 +70,7 @@ export default function GuidePage() {
           <span className="text-[13px] opacity-70 bg-[var(--card)] px-2.5 py-1 rounded-full border border-[var(--border)]">
             {content.source ? 'Culinary Standards' : 'NIST & Regional Standard'}
           </span>
-          {rel?.pairLabel && (
+          {rel?.pairLabel && !rel.externalTools && (
             <span className="text-[13px] font-medium text-[var(--text2)] bg-[var(--card)] px-2.5 py-1 rounded-full border border-[var(--border)]">
               Target: {rel.pairLabel}
             </span>
@@ -81,28 +81,48 @@ export default function GuidePage() {
       </header>
 
       {/* Focused Interactive Live Converter */}
-      <section aria-labelledby="convert-heading" className="space-y-2">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-1">
-          <div>
-            <h2 id="convert-heading" className="text-sm sm:text-base font-semibold text-[var(--text)] flex items-center gap-2">
-              <span>Interactive Live Calculator</span>
-            </h2>
-            <p className="text-xs text-[var(--text2)] opacity-70">
-              Pre-focused for {rel?.pairLabel || content.h1}. Enter any value to calculate exact conversions in real time.
-            </p>
+      {rel?.externalTools ? (
+        <section aria-labelledby="convert-heading" className="space-y-2">
+          <h2 id="convert-heading" className="text-sm sm:text-base font-semibold text-[var(--text)] px-1">
+            Try it with a tool
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {rel.externalTools.map(tool => (
+              <a
+                key={tool.url}
+                href={tool.url}
+                className="p-3.5 rounded-xl bg-[var(--card)] hover:bg-[var(--border)] border border-[var(--border)] transition-colors text-sm font-semibold text-[var(--text)] flex items-center justify-between"
+              >
+                <span>{tool.label}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            ))}
           </div>
-          {rel && (
-            <Link
-              to={rel.pairPath}
-              className="text-xs text-[var(--primary)] font-medium hover:underline flex items-center gap-1 self-start sm:self-auto"
-            >
-              <span>Open Dedicated Pair Page</span>
-              <span aria-hidden="true">&rarr;</span>
-            </Link>
-          )}
-        </div>
-        <FixedCategoryConverter catId={content.relatedCat} from={rel?.fromUnit} to={rel?.toUnit} />
-      </section>
+        </section>
+      ) : (
+        <section aria-labelledby="convert-heading" className="space-y-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 px-1">
+            <div>
+              <h2 id="convert-heading" className="text-sm sm:text-base font-semibold text-[var(--text)] flex items-center gap-2">
+                <span>Interactive Live Calculator</span>
+              </h2>
+              <p className="text-xs text-[var(--text2)] opacity-70">
+                Pre-focused for {rel?.pairLabel || content.h1}. Enter any value to calculate exact conversions in real time.
+              </p>
+            </div>
+            {rel && (
+              <Link
+                to={rel.pairPath}
+                className="text-xs text-[var(--primary)] font-medium hover:underline flex items-center gap-1 self-start sm:self-auto"
+              >
+                <span>Open Dedicated Pair Page</span>
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            )}
+          </div>
+          <FixedCategoryConverter catId={content.relatedCat} from={rel?.fromUnit} to={rel?.toUnit} />
+        </section>
+      )}
 
       {/* Formula & Method */}
       <section aria-labelledby="formula-heading" className="glass rounded-2xl p-4 sm:p-5 border border-[var(--border)] space-y-4">
@@ -222,7 +242,7 @@ export default function GuidePage() {
       </section>
 
       {/* Interactive Pair Converter & Category Directory */}
-      {rel && (
+      {rel && !rel.externalTools && (
         <section aria-labelledby="interactive-pair-heading" className="glass rounded-2xl p-4 border border-[var(--border)]">
           <h2 id="interactive-pair-heading" className="text-sm font-semibold mb-3">Interactive Pair Converter & Category Directory</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

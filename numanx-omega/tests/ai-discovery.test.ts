@@ -110,10 +110,10 @@ describe('Phase 3 Step 7 — AI Discovery Files & Agent Readiness', () => {
       )
     })
 
-    it('references all 35 categories and all 186 canonical conversion pairs', () => {
+    it('references all 33 categories and all 173 canonical conversion pairs', () => {
       const content = fs.readFileSync(llmsFullPath, 'utf-8')
-      assert.ok(content.includes('Supported Measurement Categories (35 Categories)'), 'Must list 35 categories')
-      assert.ok(content.includes('Curated Popular Conversion Pairs (186 Canonical Pairs)'), 'Must list 186 pairs')
+      assert.ok(content.includes('Supported Measurement Categories (33 Categories)'), 'Must list 33 categories')
+      assert.ok(content.includes('Curated Popular Conversion Pairs (173 Canonical Pairs)'), 'Must list 173 pairs')
       assert.ok(content.includes('Educational Guides (3 Guides)'), 'Must list 3 guides')
       assert.ok(content.includes('Technical Blog Articles (5 Articles)'), 'Must list 5 blog articles')
     })
@@ -168,9 +168,9 @@ describe('Phase 3 Step 7 — AI Discovery Files & Agent Readiness', () => {
       )
     })
 
-    // Canonical inventory: 242 - 1 removed AI blog post = 241
-    it('canonical inventory remains exactly 241 URLs', () => {
-      assert.strictEqual(canonicalEntries.length, 241, 'Canonical inventory must remain exactly 241 URLs')
+    // 241 minus the 15 developer pages that moved to NumanX Tools Hub
+    it('canonical inventory remains exactly 226 URLs', () => {
+      assert.strictEqual(canonicalEntries.length, 226, 'Canonical inventory must remain exactly 226 URLs')
     })
   })
 })

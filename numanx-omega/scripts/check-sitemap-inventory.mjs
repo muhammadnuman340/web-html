@@ -497,39 +497,6 @@ var Categories = [
     ]
   },
   {
-    id: "number-base",
-    lb: "Number Base",
-    ic: "\u{1F522}",
-    cl: "#00bcd4",
-    sp: true,
-    al: ["radix", "binary", "hexadecimal", "octal", "decimal", "base conversion", "gray code", "bcd"],
-    un: [
-      { id: "dec", lb: "Decimal (Base 10)", r: 1, s: "M", al: ["base 10", "denary"] },
-      { id: "bin", lb: "Binary (Base 2)", s: "S", al: ["base 2"] },
-      { id: "oct", lb: "Octal (Base 8)", s: "S", al: ["base 8"] },
-      { id: "hex", lb: "Hexadecimal (Base 16)", s: "S", al: ["base 16", "hex"] },
-      { id: "base32", lb: "Base 32", s: "S" },
-      { id: "base36", lb: "Base 36", s: "S" },
-      { id: "bcd", lb: "BCD (8421 Binary Coded)", s: "S" },
-      { id: "gray", lb: "Gray Code (Reflected Binary)", s: "S" }
-    ]
-  },
-  {
-    id: "ieee-754",
-    lb: "IEEE-754 Float",
-    ic: "\u{1F9EE}",
-    cl: "#ff9800",
-    sp: true,
-    al: ["floating point", "fp16", "fp32", "fp64", "single precision", "double precision", "half precision", "hex float"],
-    un: [
-      { id: "dec_real", lb: "Decimal Real Number", r: 1, s: "M" },
-      { id: "fp16", lb: "FP16 Half Precision (1-5-10)", s: "S" },
-      { id: "fp32", lb: "FP32 Single Precision (1-8-23)", s: "S" },
-      { id: "fp64", lb: "FP64 Double Precision (1-11-52)", s: "S" },
-      { id: "hex_float", lb: "Hexadecimal Float (0x...)", s: "S" }
-    ]
-  },
-  {
     id: "pk-numbering",
     lb: "South Asian Numbering",
     ic: "\u{1F3E6}",
@@ -662,7 +629,7 @@ var SITE = {
   organization: "NumanX Studio",
   url: `${getSiteUrl()}/`,
   defaultTitle: "Omega X Converter \u2014 Universal Unit Calculator",
-  defaultDescription: "Free universal unit converter platform with 35 categories, 315 units, formula charts, and instant precision.",
+  defaultDescription: "Free universal unit converter platform with 33 categories, 302 units, formula charts, and instant precision.",
   license: "https://creativecommons.org/licenses/by/4.0/"
 };
 
@@ -683,8 +650,8 @@ var core = urls.filter((u) => !categories.includes(u) && !pairs.includes(u) && !
 console.log("Breakdown:");
 console.log("Home (1):", home.length, home);
 console.log("Core pages (12):", core.length, core);
-console.log("Categories (36):", categories.length);
-console.log("Pairs (187):", pairs.length);
+console.log("Categories (33):", categories.length);
+console.log("Pairs (173):", pairs.length);
 console.log("Guides (3):", guides.length, guides);
 console.log("Blog articles (6):", blogArticles.length, blogArticles);
 console.log("Sum:", home.length + core.length + categories.length + pairs.length + guides.length + blogArticles.length);

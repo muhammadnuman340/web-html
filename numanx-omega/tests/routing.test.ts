@@ -12,13 +12,14 @@ import {
   detectRouteCollisions
 } from '../src/engine/routes'
 import { isIndexablePath } from '../src/config/site'
+import { IEEE_754_TOOL, NUMBER_BASE_TOOL, PX_TO_REM_TOOL, resolveMovedPair } from '../src/config/movedToHub'
 import { generateSitemapEntries } from '../scripts/generate-sitemap'
 
 describe('Task 17.1 & 17.2: Canonical Category Route Integrity', () => {
-  it('guarantees all 35 categories have a canonical route', () => {
+  it('guarantees all 33 categories have a canonical route', () => {
     const routes = getAllCategoryRoutes()
-    assert.equal(routes.length, 35, 'Expected exactly 35 category route definitions')
-    assert.equal(Categories.length, 35, 'Expected Categories registry to have 35 definitions')
+    assert.equal(routes.length, 33, 'Expected exactly 33 category route definitions')
+    assert.equal(Categories.length, 33, 'Expected Categories registry to have 33 definitions')
 
     for (const cat of Categories) {
       const r = routes.find(entry => entry.categoryId === cat.id)
@@ -236,8 +237,8 @@ describe('Phase 2 Step 2: Runtime Resilience, 404 Catch-All & Error Containment'
       assert.ok(!entry.loc.includes('404'), `404 route leaked into sitemap: ${entry.loc}`)
       assert.ok(!entry.loc.includes('not-found'), `Not found path leaked into sitemap: ${entry.loc}`)
     }
-    // Verify count matches authoritative sitemap inventory (241 URLs: 242 - 1 blog post removed)
-    assert.equal(entries.length, 241, `Expected exactly 241 sitemap entries, got ${entries.length}`)
+    // Verify count matches authoritative sitemap inventory (226 URLs)
+    assert.equal(entries.length, 226, `Expected exactly 226 sitemap entries, got ${entries.length}`)
   })
 
   it('ensures /404 path is excluded by indexability policy and invalid routes fail resolution', () => {
@@ -621,3 +622,32 @@ describe('Phase 2 Step 6: Security, Privacy, HTTP Headers & Deployment Hardening
   })
 })
 
+describe('Developer converters moved to NumanX Tools Hub', () => {
+  it('redirects moved pair URLs to the matching hub tool', () => {
+    for (const pair of ['bin-to-dec', 'bin-to-hex', 'dec-to-bin', 'dec-to-hex', 'hex-to-bin', 'hex-to-dec']) {
+      assert.deepEqual(resolveMovedPair('number-base', pair), { type: 'redirect', url: NUMBER_BASE_TOOL })
+    }
+    for (const pair of ['dec-real-to-fp32', 'dec-real-to-fp64', 'fp32-to-dec-real', 'hex-float-to-fp32']) {
+      assert.deepEqual(resolveMovedPair('ieee-754', pair), { type: 'redirect', url: IEEE_754_TOOL })
+    }
+    assert.deepEqual(resolveMovedPair('typography', 'pixel-to-root-em'), { type: 'redirect', url: PX_TO_REM_TOOL })
+  })
+
+  it('returns gone for codes the hub tool does not support', () => {
+    assert.deepEqual(resolveMovedPair('number-base', 'bin-to-gray'), { type: 'gone' })
+    assert.deepEqual(resolveMovedPair('number-base', 'dec-to-bcd'), { type: 'gone' })
+  })
+
+  it('leaves every page that is still in the sitemap alone', () => {
+    for (const { loc } of generateSitemapEntries()) {
+      const [, category, pair] = new URL(loc).pathname.match(/^\/convert\/([^/]+)\/([^/]+)$/) ?? []
+      if (category) assert.equal(resolveMovedPair(category, pair), null, `${loc} must not redirect`)
+    }
+  })
+
+  it('redirects the moved category pages in _redirects', () => {
+    const redirects = fs.readFileSync(path.resolve(process.cwd(), 'public/_redirects'), 'utf8')
+    assert.match(redirects, new RegExp(`^/convert/number-base\\s+${NUMBER_BASE_TOOL}\\s+301$`, 'm'))
+    assert.match(redirects, new RegExp(`^/convert/ieee-754\\s+${IEEE_754_TOOL}\\s+301$`, 'm'))
+  })
+})

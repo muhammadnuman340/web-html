@@ -4,10 +4,12 @@
  *
  * Connects:
  * - 3 Educational Guides (/guides/:slug)
- * - 36 Canonical Categories (/convert/:id)
- * - 187 Curated Popular Pairs (/convert/:category/:pair)
+ * - 33 Canonical Categories (/convert/:id)
+ * - 173 Curated Popular Pairs (/convert/:category/:pair)
  * - Relevant Metrology Blog Articles (/blog/:slug)
  */
+
+import { IEEE_754_TOOL, NUMBER_BASE_TOOL } from './movedToHub'
 
 export interface GuideRelationship {
   guideSlug: string
@@ -21,6 +23,8 @@ export interface GuideRelationship {
   fromUnit: string
   toUnit: string
   relatedPostSlugs: string[]
+  /** Tools on NumanX Tools Hub, shown instead of the built-in converter */
+  externalTools?: { label: string; url: string }[]
 }
 
 export const GUIDE_RELATIONSHIPS: GuideRelationship[] = [
@@ -56,14 +60,18 @@ export const GUIDE_RELATIONSHIPS: GuideRelationship[] = [
   {
     guideSlug: 'binary-hex-ieee-754-guide',
     title: 'Binary, Hex & IEEE-754 Float Guide',
-    categoryId: 'number-base',
-    categoryName: 'Number Base',
-    categoryPath: '/convert/number-base',
-    pairSlug: 'bin-to-dec',
-    pairPath: '/convert/number-base/bin-to-dec',
-    pairLabel: 'Binary to Decimal',
-    fromUnit: 'bin_radix',
-    toUnit: 'hex_radix',
+    categoryId: 'data',
+    categoryName: 'Data Storage',
+    categoryPath: '/convert/data',
+    pairSlug: 'bits-to-bytes',
+    pairPath: '/convert/data/bits-to-bytes',
+    pairLabel: 'Bits to Bytes',
+    fromUnit: 'bit',
+    toUnit: 'B',
+    externalTools: [
+      { label: 'Number Base Converter', url: NUMBER_BASE_TOOL },
+      { label: 'IEEE 754 Float Converter', url: IEEE_754_TOOL },
+    ],
     relatedPostSlugs: [
       'digital-data-storage-units-guide',
     ],

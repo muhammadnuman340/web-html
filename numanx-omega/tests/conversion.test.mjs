@@ -498,39 +498,6 @@ var Categories = [
     ]
   },
   {
-    id: "number-base",
-    lb: "Number Base",
-    ic: "\u{1F522}",
-    cl: "#00bcd4",
-    sp: true,
-    al: ["radix", "binary", "hexadecimal", "octal", "decimal", "base conversion", "gray code", "bcd"],
-    un: [
-      { id: "dec", lb: "Decimal (Base 10)", r: 1, s: "M", al: ["base 10", "denary"] },
-      { id: "bin", lb: "Binary (Base 2)", s: "S", al: ["base 2"] },
-      { id: "oct", lb: "Octal (Base 8)", s: "S", al: ["base 8"] },
-      { id: "hex", lb: "Hexadecimal (Base 16)", s: "S", al: ["base 16", "hex"] },
-      { id: "base32", lb: "Base 32", s: "S" },
-      { id: "base36", lb: "Base 36", s: "S" },
-      { id: "bcd", lb: "BCD (8421 Binary Coded)", s: "S" },
-      { id: "gray", lb: "Gray Code (Reflected Binary)", s: "S" }
-    ]
-  },
-  {
-    id: "ieee-754",
-    lb: "IEEE-754 Float",
-    ic: "\u{1F9EE}",
-    cl: "#ff9800",
-    sp: true,
-    al: ["floating point", "fp16", "fp32", "fp64", "single precision", "double precision", "half precision", "hex float"],
-    un: [
-      { id: "dec_real", lb: "Decimal Real Number", r: 1, s: "M" },
-      { id: "fp16", lb: "FP16 Half Precision (1-5-10)", s: "S" },
-      { id: "fp32", lb: "FP32 Single Precision (1-8-23)", s: "S" },
-      { id: "fp64", lb: "FP64 Double Precision (1-11-52)", s: "S" },
-      { id: "hex_float", lb: "Hexadecimal Float (0x...)", s: "S" }
-    ]
-  },
-  {
     id: "pk-numbering",
     lb: "South Asian Numbering",
     ic: "\u{1F3E6}",
@@ -860,19 +827,6 @@ function convertStatistics(v, from, to) {
   }
   return cleanFloat(p * 100, 2);
 }
-function convertNumberBase(v, from, to) {
-  if (from === to) return cleanFloat(v);
-  let dec = Math.floor(v);
-  if (from === "bin") {
-    dec = parseInt(String(Math.abs(Math.floor(v))), 2) || 0;
-  } else if (from === "oct") {
-    dec = parseInt(String(Math.abs(Math.floor(v))), 8) || 0;
-  }
-  if (to === "dec") return dec;
-  if (to === "bin") return parseInt(dec.toString(2), 10) || 0;
-  if (to === "oct") return parseInt(dec.toString(8), 10) || 0;
-  return dec;
-}
 function convert(v, catId, fromId, toId) {
   const cat = getCategory(catId);
   if (!cat || v !== 0 && !v || !Number.isFinite(v)) return null;
@@ -880,8 +834,6 @@ function convert(v, catId, fromId, toId) {
   if (cat.id === "fuel") return convertFuel(v, fromId, toId);
   if (cat.id === "pk-gpa") return convertPkGpa(v, fromId, toId);
   if (cat.id === "statistics") return convertStatistics(v, fromId, toId);
-  if (cat.id === "number-base") return convertNumberBase(v, fromId, toId);
-  if (cat.id === "ieee-754") return 1;
   if (cat.id === "matrix-format") return 1;
   const fu = getUnit(cat, fromId);
   const tu = getUnit(cat, toId);
@@ -1300,9 +1252,9 @@ function approxEqual(actual, expected, tolerance = 1e-4, msg = "") {
   );
 }
 describe("Task 2 & 3: Category Registry & Integrity", () => {
-  it("contains exactly 35 registered categories", () => {
-    assert.equal(Categories.length, 35);
-    assert.equal(getAllCategories().length, 35);
+  it("contains exactly 33 registered categories", () => {
+    assert.equal(Categories.length, 33);
+    assert.equal(getAllCategories().length, 33);
   });
   it("guarantees unique category IDs across the entire registry", () => {
     const ids = Categories.map((c) => c.id);
@@ -1531,16 +1483,14 @@ describe("Task 13: Universal Category Coverage \u2014 All 24 Categories Tested",
     { cat: "illuminance", from: "fc", to: "lx", val: 1 },
     { cat: "viscosity", from: "cP", to: "Pas", val: 1 },
     { cat: "typography", from: "px", to: "pt", val: 16 },
-    { cat: "number-base", from: "dec", to: "bin", val: 42 },
-    { cat: "ieee-754", from: "dec_real", to: "dec_real", val: 3.14159 },
     { cat: "pk-numbering", from: "lakh", to: "ones", val: 1 },
     { cat: "statistics", from: "prob_pct", to: "dec_odds", val: 50 },
     { cat: "matrix-format", from: "csv", to: "csv", val: 1 },
     { cat: "scientific-notation", from: "sci_kilo", to: "dec_std", val: 1 },
     { cat: "pk-gpa", from: "percentage", to: "hec_gpa4", val: 85 }
   ];
-  it("guarantees test execution for every one of the 35 registered categories", () => {
-    assert.equal(categoryTestCases.length, 35);
+  it("guarantees test execution for every one of the 33 registered categories", () => {
+    assert.equal(categoryTestCases.length, 33);
     for (const tc of categoryTestCases) {
       const res = convert(tc.val, tc.cat, tc.from, tc.to);
       assert.notEqual(res, null, `Category ${tc.cat} failed conversion from ${tc.from} to ${tc.to}`);

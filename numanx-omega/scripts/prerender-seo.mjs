@@ -498,39 +498,6 @@ var Categories = [
     ]
   },
   {
-    id: "number-base",
-    lb: "Number Base",
-    ic: "\u{1F522}",
-    cl: "#00bcd4",
-    sp: true,
-    al: ["radix", "binary", "hexadecimal", "octal", "decimal", "base conversion", "gray code", "bcd"],
-    un: [
-      { id: "dec", lb: "Decimal (Base 10)", r: 1, s: "M", al: ["base 10", "denary"] },
-      { id: "bin", lb: "Binary (Base 2)", s: "S", al: ["base 2"] },
-      { id: "oct", lb: "Octal (Base 8)", s: "S", al: ["base 8"] },
-      { id: "hex", lb: "Hexadecimal (Base 16)", s: "S", al: ["base 16", "hex"] },
-      { id: "base32", lb: "Base 32", s: "S" },
-      { id: "base36", lb: "Base 36", s: "S" },
-      { id: "bcd", lb: "BCD (8421 Binary Coded)", s: "S" },
-      { id: "gray", lb: "Gray Code (Reflected Binary)", s: "S" }
-    ]
-  },
-  {
-    id: "ieee-754",
-    lb: "IEEE-754 Float",
-    ic: "\u{1F9EE}",
-    cl: "#ff9800",
-    sp: true,
-    al: ["floating point", "fp16", "fp32", "fp64", "single precision", "double precision", "half precision", "hex float"],
-    un: [
-      { id: "dec_real", lb: "Decimal Real Number", r: 1, s: "M" },
-      { id: "fp16", lb: "FP16 Half Precision (1-5-10)", s: "S" },
-      { id: "fp32", lb: "FP32 Single Precision (1-8-23)", s: "S" },
-      { id: "fp64", lb: "FP64 Double Precision (1-11-52)", s: "S" },
-      { id: "hex_float", lb: "Hexadecimal Float (0x...)", s: "S" }
-    ]
-  },
-  {
     id: "pk-numbering",
     lb: "South Asian Numbering",
     ic: "\u{1F3E6}",
@@ -682,7 +649,7 @@ var SITE = {
   organization: "NumanX Studio",
   url: `${getSiteUrl()}/`,
   defaultTitle: "Omega X Converter \u2014 Universal Unit Calculator",
-  defaultDescription: "Free universal unit converter platform with 35 categories, 315 units, formula charts, and instant precision.",
+  defaultDescription: "Free universal unit converter platform with 33 categories, 302 units, formula charts, and instant precision.",
   license: "https://creativecommons.org/licenses/by/4.0/"
 };
 function normalizePath(path2 = "") {
@@ -717,7 +684,7 @@ function withBrand(title) {
 var PAGE_META = {
   "/": {
     title: "Omega X Converter \u2014 Free Unit Converter",
-    description: "Free unit converter with 35 categories and 315 units, plus formulas. Runs privately in your browser."
+    description: "Free unit converter with 33 categories and 302 units, plus formulas. Runs privately in your browser."
   },
   "/about": {
     title: "About Omega X Converter \u2014 NumanX Studio",
@@ -732,20 +699,20 @@ var PAGE_META = {
     description: "Free scientific and engineering calculator with trigonometric functions, memory, formula history and built-in unit conversion."
   },
   "/categories": {
-    title: "All 35 Unit Conversion Categories | Omega X",
-    description: "Browse all 35 measurement categories: length, mass, temperature, area, volume, pressure, data, energy and more, each with its own converter."
+    title: "All 33 Unit Conversion Categories | Omega X",
+    description: "Browse all 33 measurement categories: length, mass, temperature, area, volume, pressure, data, energy and more, each with its own converter."
   },
   "/converter": {
-    title: "Universal Unit Converter \u2014 35 Categories | Omega X",
-    description: 'Convert metric, imperial, scientific and astronomical units across 35 categories. Type naturally, like "5 km in miles", and get an instant answer.'
+    title: "Universal Unit Converter \u2014 33 Categories | Omega X",
+    description: 'Convert metric, imperial, scientific and astronomical units across 33 categories. Type naturally, like "5 km in miles", and get an instant answer.'
   },
   "/formulas": {
     title: "Unit Conversion Formulas & Constants | Omega X",
-    description: "Reference library of conversion formulas, constants and worked derivations across all 35 measurement categories."
+    description: "Reference library of conversion formulas, constants and worked derivations across all 33 measurement categories."
   },
   "/sitemap": {
     title: "Sitemap \u2014 All Converters, Guides & Articles | Omega X",
-    description: "Directory of every public page on Omega X: core tools, 35 conversion categories, popular conversion pairs, guides and blog articles."
+    description: "Directory of every public page on Omega X: core tools, 33 conversion categories, popular conversion pairs, guides and blog articles."
   },
   "/privacy": {
     title: "Privacy Policy \u2014 No Tracking, Local-Only Data | Omega X",
@@ -1371,8 +1338,8 @@ function buildHomeSchema() {
         operatingSystem: "All",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         featureList: [
-          "35 unit categories including length, mass, volume, temperature",
-          "315 units from metric, imperial, and scientific systems",
+          "33 unit categories including length, mass, volume, temperature",
+          "302 units from metric, imperial, and scientific systems",
           'Natural language input: type "5 km in miles" or "(5m+20cm)\xD72"',
           "Batch conversion mode for 1000+ values at once",
           "Cross-category conversion chains: Energy\u2192Cost, Speed\u2192Distance, Fuel\u2192Cost",
@@ -2233,46 +2200,6 @@ var categoryContent = {
       { q: "What is the viscosity of common fluids?", a: "Water at 20 \xB0C is ~1 cP; olive oil is ~80 cP; motor oil SAE 30 is ~200 cP; honey is ~10,000 cP; and peanut butter is ~250,000 cP." }
     ]
   },
-  "number-base": {
-    title: "Number Base Converter \u2014 Binary, Hexadecimal, Octal & Decimal Radix",
-    metaDesc: "Convert numbers across Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16). Supports Gray code, BCD, and two's complement.",
-    h1: "Number Base & Radix Precision Converter",
-    intro: "Convert integers between number bases instantly. Supports binary (base 2), octal (base 8), decimal (base 10), hexadecimal (base 16), base 32, base 36, Gray code, and BCD. Designed for computer scientists, embedded firmware engineers, and digital electronics designers.",
-    popularPairs: [
-      { from: "bin", to: "dec", desc: "bin \u2192 dec \u2014 binary base-2 to decimal base-10 radix conversion" },
-      { from: "dec", to: "bin", desc: "dec \u2192 bin \u2014 decimal integer to binary bit sequence" },
-      { from: "hex", to: "dec", desc: "hex \u2192 dec \u2014 hexadecimal base-16 to decimal base-10 conversion" },
-      { from: "dec", to: "hex", desc: "dec \u2192 hex \u2014 decimal integer to hexadecimal representation" },
-      { from: "bin", to: "hex", desc: "bin \u2192 hex \u2014 binary 4-bit nibbles to hexadecimal characters" },
-      { from: "hex", to: "bin", desc: "hex \u2192 bin \u2014 hexadecimal characters to 4-bit binary nibbles" },
-      { from: "dec", to: "bcd", desc: "dec \u2192 bcd \u2014 decimal integer to 8421 binary-coded decimal" },
-      { from: "bin", to: "gray", desc: "bin \u2192 gray \u2014 natural binary to reflected Gray code" }
-    ],
-    useCases: ["Firmware & embedded systems", "Network subnetting & IP address calculation", "Web colors & RGB/hex mapping", "Computer architecture coursework"],
-    formula: "Decimal value = Sum(digit \xD7 base^position). Hexadecimal utilizes digits 0-9 and A-F representing values 10-15.",
-    faq: [
-      { q: "How do you convert decimal to binary?", a: "Divide the decimal integer by 2 repeatedly and record the remainders in reverse order. For example, 13 \xF7 2 = 6 rem 1, 6 \xF7 2 = 3 rem 0, 3 \xF7 2 = 1 rem 1, 1 \xF7 2 = 0 rem 1. Reading bottom to top gives 1101." },
-      { q: "Why is hexadecimal so common in computing?", a: "Each hexadecimal digit represents exactly 4 binary bits (one nibble). Two hexadecimal digits represent exactly 8 bits (one byte), making hex much more compact and human-readable than long binary strings." }
-    ]
-  },
-  "ieee-754": {
-    title: "IEEE-754 Floating-Point Converter \u2014 FP16, FP32, FP64 & Hex Float",
-    metaDesc: "Interactive IEEE-754 floating point converter. Inspect sign bit, exponent bias, and mantissa precision for FP16, FP32 single, and FP64 double.",
-    h1: "IEEE-754 Floating-Point Visualizer & Bitfield Inspector",
-    intro: "Analyze IEEE-754 floating point representations. Visualizes the sign bit, biased exponent, and mantissa for 16-bit half precision, 32-bit single precision, and 64-bit double precision. Identifies subnormals, infinities, and special Not-a-Number representations.",
-    popularPairs: [
-      { from: "dec_real", to: "fp32", desc: "real \u2192 fp32 \u2014 decimal real number to 32-bit single precision IEEE-754" },
-      { from: "fp32", to: "dec_real", desc: "fp32 \u2192 real \u2014 32-bit single precision bitfield to decimal real" },
-      { from: "dec_real", to: "fp64", desc: "real \u2192 fp64 \u2014 decimal real number to 64-bit double precision IEEE-754" },
-      { from: "hex_float", to: "fp32", desc: "0x hex \u2192 fp32 \u2014 hexadecimal bit representation to IEEE-754 single float" }
-    ],
-    useCases: ["Graphics programming & shaders", "Machine learning quantization (FP16 / BF16)", "Numerical analysis & rounding error debugging", "Compilers & runtime engineering"],
-    formula: "Value = (-1)^sign \xD7 2^(exponent - bias) \xD7 (1 + mantissa). Bias is 127 for FP32 and 1023 for FP64.",
-    faq: [
-      { q: "What is the IEEE-754 single precision structure?", a: "FP32 consists of 32 bits: 1 sign bit, 8 exponent bits (with bias 127), and 23 fraction/mantissa bits, providing ~7 decimal digits of precision." },
-      { q: "Why do floating point calculations have rounding errors?", a: "Many decimal fractions like 0.1 cannot be represented as finite terminating fractions in binary base 2, just as 1/3 cannot terminate in base 10." }
-    ]
-  },
   "pk-numbering": {
     title: "South Asian Numbering Converter \u2014 Lakh, Crore, Arab & Kharab",
     metaDesc: "Convert between Pakistani & Indian Lakh, Crore, Arab, Kharab and Western Millions, Billions, and Trillions. Free deterministic financial converter.",
@@ -2377,8 +2304,7 @@ var categoryContent = {
     h1: "Typography & CSS Layout Scale Converter",
     intro: "Convert font sizes and digital layout dimensions across CSS, print, and screen units. Translate between CSS Pixels (px), Points (pt), Root EM (rem), EM (em), Picas (pc), and Millimeters (mm) based on the W3C CSS Values and Units Module Level 3 standard (96 CSS pixels per inch, 16px root font default).",
     popularPairs: [
-      { from: "Pixel", to: "Point", desc: "px \u2192 pt \u2014 web design to print layout translation" },
-      { from: "Pixel", to: "Root EM", desc: "px \u2192 rem \u2014 responsive CSS typography & design tokens" }
+      { from: "Pixel", to: "Point", desc: "px \u2192 pt \u2014 web design to print layout translation" }
     ],
     useCases: ["Responsive web development (px\u2194rem)", "UI/UX design systems & Figma tokens (px\u2194pt)", "Print design & desktop publishing (pt\u2194pc, mm)", "Mobile app typography scaling (pt\u2194px)", "Accessible web typography audits"],
     formula: "At 96 DPI: 1 inch = 96 px = 72 pt = 6 picas. Therefore 1 pt = 4/3 px (approx. 1.3333 px). Assuming 16px browser base font: 1 rem = 16 px.",
@@ -2518,7 +2444,7 @@ var guideContent = {
       { label: "Cups to Grams Cooking Guide", slug: "cups-to-grams" },
       { label: "Lakh & Crore to Million & Billion Converter", slug: "lakh-crore-to-million-billion" }
     ],
-    relatedCat: "number-base"
+    relatedCat: "data"
   }
 };
 
@@ -2849,19 +2775,6 @@ function convertStatistics(v, from, to) {
   }
   return cleanFloat(p * 100, 2);
 }
-function convertNumberBase(v, from, to) {
-  if (from === to) return cleanFloat(v);
-  let dec = Math.floor(v);
-  if (from === "bin") {
-    dec = parseInt(String(Math.abs(Math.floor(v))), 2) || 0;
-  } else if (from === "oct") {
-    dec = parseInt(String(Math.abs(Math.floor(v))), 8) || 0;
-  }
-  if (to === "dec") return dec;
-  if (to === "bin") return parseInt(dec.toString(2), 10) || 0;
-  if (to === "oct") return parseInt(dec.toString(8), 10) || 0;
-  return dec;
-}
 function convert(v, catId, fromId, toId) {
   const cat = getCategory(catId);
   if (!cat || v !== 0 && !v || !Number.isFinite(v)) return null;
@@ -2869,8 +2782,6 @@ function convert(v, catId, fromId, toId) {
   if (cat.id === "fuel") return convertFuel(v, fromId, toId);
   if (cat.id === "pk-gpa") return convertPkGpa(v, fromId, toId);
   if (cat.id === "statistics") return convertStatistics(v, fromId, toId);
-  if (cat.id === "number-base") return convertNumberBase(v, fromId, toId);
-  if (cat.id === "ieee-754") return 1;
   if (cat.id === "matrix-format") return 1;
   const fu = getUnit(cat, fromId);
   const tu = getUnit(cat, toId);
@@ -2878,6 +2789,12 @@ function convert(v, catId, fromId, toId) {
   if (fu.dim && tu.dim && fu.dim !== tu.dim) return null;
   return cleanFloat(v * fu.r / tu.r);
 }
+
+// src/config/movedToHub.ts
+var HUB_TOOLS = "https://toolshub.numanxstudio.com/tools";
+var NUMBER_BASE_TOOL = `${HUB_TOOLS}/number-base-converter/`;
+var IEEE_754_TOOL = `${HUB_TOOLS}/ieee-754-converter/`;
+var PX_TO_REM_TOOL = `${HUB_TOOLS}/px-to-rem-converter/`;
 
 // src/config/guideRelations.ts
 var GUIDE_RELATIONSHIPS = [
@@ -2912,14 +2829,18 @@ var GUIDE_RELATIONSHIPS = [
   {
     guideSlug: "binary-hex-ieee-754-guide",
     title: "Binary, Hex & IEEE-754 Float Guide",
-    categoryId: "number-base",
-    categoryName: "Number Base",
-    categoryPath: "/convert/number-base",
-    pairSlug: "bin-to-dec",
-    pairPath: "/convert/number-base/bin-to-dec",
-    pairLabel: "Binary to Decimal",
-    fromUnit: "bin_radix",
-    toUnit: "hex_radix",
+    categoryId: "data",
+    categoryName: "Data Storage",
+    categoryPath: "/convert/data",
+    pairSlug: "bits-to-bytes",
+    pairPath: "/convert/data/bits-to-bytes",
+    pairLabel: "Bits to Bytes",
+    fromUnit: "bit",
+    toUnit: "B",
+    externalTools: [
+      { label: "Number Base Converter", url: NUMBER_BASE_TOOL },
+      { label: "IEEE 754 Float Converter", url: IEEE_754_TOOL }
+    ],
     relatedPostSlugs: [
       "digital-data-storage-units-guide"
     ]
@@ -4199,10 +4120,6 @@ var PAIR_USE_CASES = {
   "typography:pixel-to-point": [
     { domain: "Digital UI Design to Print Layout Translation", context: "Translating web application UI components (Figma/CSS 96 DPI) into desktop publishing points (72 DPI) for print manuals." },
     { domain: "Mobile App Typography & Vector Rendering", context: "Harmonizing raster screen layout dimensions with vector font point sizes across iOS and Android design tokens." }
-  ],
-  "typography:pixel-to-root-em": [
-    { domain: "Responsive Web Design & Accessible CSS Typography", context: "Converting static Figma pixel mockups into scalable, accessible rem units based on browser root font sizes." },
-    { domain: "Design System Token Automation & Theme Engine", context: "Generating fluid typography clamp scales and layout spacing tokens for modern responsive frontend frameworks." }
   ]
 };
 function getPairEditorial(cat, u1, u2, pairParam) {
@@ -4296,21 +4213,11 @@ function getPairEditorial(cat, u1, u2, pairParam) {
       calculationRule = `To convert cricket overs to true decimal overs, take completed overs and add remainder balls divided by 6.`;
       inverseSummary = `1.00 true decimal over equals exactly 1.0 cricket over (6 balls).`;
     }
-  } else if (cat.id === "ieee-754") {
-    formulaDisplay = "Value = (-1)^sign \xD7 2^(exponent - bias) \xD7 (1 + mantissa)";
-    summary = `Converts ${l1} to ${l2} with sign, exponent, and mantissa bitfields.`;
-    calculationRule = `To convert between decimal real values and IEEE-754 representations, extract the sign bit, calculate the biased exponent, and determine the normalized mantissa bits.`;
-    inverseSummary = `Converts ${l2} back to ${l1} with exact precision bitfield decoding.`;
   } else if (cat.id === "matrix-format") {
     formulaDisplay = "Format Mapping: Parser Tokenizer \u2192 Structural AST \u2192 Target Matrix Syntax";
     summary = `Converts ${l1} matrix syntax into ${l2} array representation.`;
     calculationRule = `To convert between matrix representations, parse row tokens, format column delimiters, and wrap in target syntax brackets.`;
     inverseSummary = `Converts ${l2} representation back to ${l1} matrix syntax.`;
-  } else if (cat.id === "number-base") {
-    formulaDisplay = "Decimal Value = Sum(Digit \xD7 Radix^Position)";
-    summary = `1 ${l1} corresponds to ${unitRatio !== null ? fmt(unitRatio, 4) : "1"} ${l2}.`;
-    calculationRule = `To convert between number bases, convert the source radix to decimal via Horner\u2019s polynomial method, then repeatedly divide by the target radix.`;
-    inverseSummary = `1 ${l2} corresponds to ${inverseUnitRatio !== null ? fmt(inverseUnitRatio, 4) : "1"} ${l1}.`;
   } else if (cat.id === "pk-gpa") {
     formulaDisplay = "Linear Grade-Band Mapping: Percentage Marks \u2194 4.00 CGPA Scale";
     summary = `1 ${l1} corresponds to ${unitRatio !== null ? fmt(unitRatio, 4) : "1"} ${l2}.`;
@@ -4391,12 +4298,8 @@ function getPairEditorial(cat, u1, u2, pairParam) {
     } else {
       workedExampleAnswer = `To convert 14.3 overs to true decimal overs: 14 + (3 \xF7 6) = 14 + 0.50 = 14.50 true decimal overs.`;
     }
-  } else if (cat.id === "ieee-754") {
-    workedExampleAnswer = `For decimal 1.0: Sign = 0 (+), Exponent = 127 (01111111 binary), Mantissa = 0. In hex, this yields 0x3F800000.`;
   } else if (cat.id === "matrix-format") {
     workedExampleAnswer = `To convert a 2\xD72 CSV grid "1, 2\\n3, 4" into LaTeX bmatrix: wrap rows in \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}.`;
-  } else if (cat.id === "number-base") {
-    workedExampleAnswer = `To convert decimal 13 to binary: 13 \xF7 2 = 6 rem 1, 6 \xF7 2 = 3 rem 0, 3 \xF7 2 = 1 rem 1, 1 \xF7 2 = 0 rem 1. Reading remainders bottom to top gives binary 1101.`;
   } else if (cat.id === "pk-gpa") {
     workedExampleAnswer = `Under the linear grade-band approximation, 85% yields a 4.00 CGPA, 73.33% yields a 3.00 CGPA, and 61.67% yields a 2.00 CGPA. Using CGPA \xD7 25, 3.00 yields 75.00%.`;
   } else if (cat.id === "statistics") {
@@ -4933,14 +4836,6 @@ var CATEGORY_STANDARDS = {
     aeoCapsule: "Dynamic viscosity conversion measures fluid resistance to gradual deformation by shear or tensile stress. The SI coherent derived unit is the Pascal-second (Pa\xB7s, 1 N\xB7s/m\xB2). In laboratory science and lubrication, the CGS centipoise (cP) is standard: exactly 1 cP = 1 mPa\xB7s = 0.001 Pa\xB7s. Water at 20 \xB0C exhibits a dynamic viscosity of ~1.002 cP.",
     standardsStatement: "Viscosity measurement factors conform to ASTM D445 / ISO 3104 petroleum product testing protocols, BIPM SI specifications, and standard rheological tables for Newtonian and non-Newtonian fluids."
   },
-  "number-base": {
-    aeoCapsule: "Number base conversion calculates positional radix transformations across Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16). Governed by IEEE and ANSI/ISO computer science standards, radix conversion translates positional polynomial coefficients into equivalent integer values.",
-    standardsStatement: "Radix transformation algorithms adhere to standard Horner scheme polynomial integer conversion, IEEE Computer Society standards, and ISO/IEC 9899 integer arithmetic specifications."
-  },
-  "ieee-754": {
-    aeoCapsule: "IEEE-754 floating point conversion analyzes 16-bit half precision (FP16), 32-bit single precision (FP32), and 64-bit double precision (FP64) bitfield representations, breaking numbers into sign bit, biased exponent, and normalized mantissa.",
-    standardsStatement: "Floating-point representation complies strictly with IEEE Std 754-2019 (Standard for Floating-Point Arithmetic), properly encoding subnormal values, exponent bias, signed zeros, and special quantities."
-  },
   "pk-numbering": {
     aeoCapsule: "South Asian numbering conversion translates between the traditional Indian/Pakistani naming system \u2014 Hazar (1,000), Lakh (100,000 / 10\u2075), Crore (10 Million / 10\u2077), Arab (1 Billion / 10\u2079), and Kharab (100 Billion / 10\xB9\xB9) \u2014 and international Million/Billion/Trillion scales.",
     standardsStatement: "Grouping formats conform to State Bank of Pakistan statutory reporting conventions, Reserve Bank 2,2,3 comma separation rules, and international ISO financial reporting criteria."
@@ -5006,12 +4901,10 @@ var RELATED_CATEGORIES = {
   illuminance: ["energy", "power", "area"],
   viscosity: ["density", "pressure", "flow", "force"],
   typography: ["length", "area", "data"],
-  "number-base": ["data", "datatransfer", "matrix-format", "scientific-notation"],
-  "ieee-754": ["data", "number-base", "scientific-notation"],
   "pk-numbering": ["mass", "area", "scientific-notation"],
   statistics: ["scientific-notation", "data", "pk-gpa"],
-  "matrix-format": ["number-base", "data", "statistics"],
-  "scientific-notation": ["number-base", "data", "statistics", "length"],
+  "matrix-format": ["data", "statistics"],
+  "scientific-notation": ["data", "statistics", "length"],
   "pk-gpa": ["statistics", "pk-numbering"],
   "cricket-overs": ["time", "speed", "statistics"]
 };
@@ -5135,7 +5028,7 @@ var homeStaticHtml = `
 
     <section aria-labelledby="categories-heading" style="margin-bottom:2.5rem;">
       <h2 id="categories-heading" style="font-size:1.4rem;font-weight:600;margin-bottom:1rem;border-bottom:2px solid #eee;padding-bottom:0.5rem;">
-        35 Metrology & Conversion Categories
+        33 Metrology & Conversion Categories
       </h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;">
         ${Categories.map((cat) => `
@@ -5232,7 +5125,7 @@ var corePages = [
         </section>
         <section>
           <h2>Explore Omega X</h2>
-          <p><a href="/converter">Universal Converter</a> \xB7 <a href="/categories">All 35 Categories</a> \xB7 <a href="/formulas">Formulas Reference</a> \xB7 <a href="/sitemap">HTML Sitemap</a></p>
+          <p><a href="/converter">Universal Converter</a> \xB7 <a href="/categories">All 33 Categories</a> \xB7 <a href="/formulas">Formulas Reference</a> \xB7 <a href="/sitemap">HTML Sitemap</a></p>
         </section>
       </main>
     `
@@ -5363,7 +5256,7 @@ var corePages = [
         <header>
           <h1 style="font-size:2rem;font-weight:700;">Measurement & Conversion Categories</h1>
           <p style="font-size:1.1rem;color:#555;line-height:1.6;">
-            Omega X supports 35 measurement categories across metric, imperial, astronomical, and scientific unit standards. Select any category below to access dedicated conversion tools and metrology charts.
+            Omega X supports 33 measurement categories across metric, imperial, astronomical, and scientific unit standards. Select any category below to access dedicated conversion tools and metrology charts.
           </p>
         </header>
         <section>
@@ -5404,7 +5297,7 @@ var corePages = [
         <header>
           <h1 style="font-size:2rem;font-weight:700;">Universal Unit Converter</h1>
           <p style="font-size:1.1rem;color:#555;line-height:1.6;">
-            Convert across 35 measurement categories with sub-nanometer precision. Supports natural language queries (e.g., "5 feet 10 inches in cm", "100 km/h in mph") and architectural tape measure fractions.
+            Convert across 33 measurement categories with sub-nanometer precision. Supports natural language queries (e.g., "5 feet 10 inches in cm", "100 km/h in mph") and architectural tape measure fractions.
           </p>
         </header>
         <section>
@@ -5509,7 +5402,7 @@ var corePages = [
         </section>
 
         <section>
-          <h2>35 Measurement Categories</h2>
+          <h2>33 Measurement Categories</h2>
           <ul style="columns:3;">
             ${Categories.map((cat) => `
               <li><a href="/convert/${cat.id}">${cat.lb} Converter</a></li>
@@ -5907,9 +5800,16 @@ for (const guide of Object.values(guideContent)) {
       </header>
 
       <section aria-labelledby="convert-heading" style="border:1px solid #e2e8f0;border-radius:8px;padding:1.25rem;background:#f8fafc;margin-bottom:1rem;">
+        ${rel?.externalTools ? `
+        <h2 id="convert-heading" style="font-size:1.15rem;margin-top:0;">Try it with a tool</h2>
+        <ul style="padding-left:1.25rem;margin:0;line-height:1.8;">
+          ${rel.externalTools.map((tool) => `<li><a href="${tool.url}" style="color:#0066cc;font-weight:600;">${escapeHtml(tool.label)}</a></li>`).join("")}
+        </ul>
+        ` : `
         <h2 id="convert-heading" style="font-size:1.15rem;margin-top:0;">\u26A1 Interactive Conversion Calculator</h2>
         <p style="font-size:0.95rem;color:#555;">Use our real-time metrology engine to calculate exact conversions for <strong>${guide.h1}</strong>.</p>
         ${rel ? `<p style="margin:0;"><a href="${rel.pairPath}" style="display:inline-block;padding:0.5rem 1rem;background:#0066cc;color:#fff;text-decoration:none;border-radius:6px;font-size:0.9rem;font-weight:600;">Launch Interactive ${rel.pairLabel} Converter &rarr;</a></p>` : ""}
+        `}
       </section>
 
       <section aria-labelledby="formula-heading" style="border:1px solid #ddd;border-radius:8px;padding:1.25rem;background:#fafafa;">
@@ -5959,7 +5859,7 @@ for (const guide of Object.values(guideContent)) {
         </div>
       </section>
 
-      ${rel ? `
+      ${rel && !rel.externalTools ? `
         <section aria-labelledby="interactive-pair-heading" style="border:1px solid #ddd;border-radius:8px;padding:1.25rem;">
           <h2 id="interactive-pair-heading" style="font-size:1.25rem;font-weight:600;margin-bottom:0.75rem;">Interactive Pair Converter & Category Directory</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:0.75rem;">
@@ -6118,7 +6018,7 @@ console.log("\u26A1 Prerendering 404 page (dist/404.html) ...");
 renderAndWritePage({
   routePath: "/404",
   title: "Page Not Found (404)",
-  description: "The page you requested does not exist or has been moved. Explore 35 unit conversion categories or return home.",
+  description: "The page you requested does not exist or has been moved. Explore 33 unit conversion categories or return home.",
   staticBodyHtml: `
     <main style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:55vh;padding:3rem 1rem;font-family:system-ui,-apple-system,sans-serif;text-align:center;">
       <div style="font-size:4rem;font-weight:900;color:#2563eb;font-family:monospace;letter-spacing:0.05em;" aria-hidden="true">404</div>

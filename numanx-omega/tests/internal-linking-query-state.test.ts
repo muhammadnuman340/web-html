@@ -10,6 +10,7 @@
  */
 
 import { test, describe } from 'node:test'
+import { IEEE_754_TOOL, NUMBER_BASE_TOOL } from '../src/config/movedToHub'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -28,13 +29,13 @@ import { buildPairSchema } from '../src/config/schema'
 const distDir = path.resolve(process.cwd(), 'dist')
 
 describe('Phase 3 Step 4: Guide Relationship Architecture & Internal Linking', () => {
-  test('all 3 guides have valid category relationships in the 36-category registry', () => {
+  test('all 3 guides have valid category relationships in the 33-category registry', () => {
     assert.equal(GUIDE_RELATIONSHIPS.length, 3, 'Exactly 3 kept guides must be registered (12 merged/removed)')
     const categoryIds = new Set(Categories.map(c => c.id))
 
     for (const rel of GUIDE_RELATIONSHIPS) {
       assert.ok(guideContent[rel.guideSlug], `Guide ${rel.guideSlug} must exist in guideContent`)
-      assert.ok(categoryIds.has(rel.categoryId), `Category ${rel.categoryId} must exist in 36-category registry`)
+      assert.ok(categoryIds.has(rel.categoryId), `Category ${rel.categoryId} must exist in 33-category registry`)
       assert.equal(rel.categoryPath, `/convert/${rel.categoryId}`, 'Category path must be canonical')
     }
   })
@@ -47,7 +48,7 @@ describe('Phase 3 Step 4: Guide Relationship Architecture & Internal Linking', (
     }
   })
 
-  test('category-to-guide lookup resolves matching guides for cooking, pk-numbering, and number-base', () => {
+  test('category-to-guide lookup resolves matching guides for cooking, pk-numbering, and data', () => {
     const cookingGuides = getGuidesForCategory('cooking')
     assert.equal(cookingGuides.length, 1, 'Cooking category must have 1 guide (cups-to-grams)')
     assert.ok(cookingGuides.some(g => g.guideSlug === 'cups-to-grams'))
@@ -56,8 +57,8 @@ describe('Phase 3 Step 4: Guide Relationship Architecture & Internal Linking', (
     assert.equal(pkGuides.length, 1, 'pk-numbering category must have 1 guide (lakh-crore-to-million-billion)')
     assert.ok(pkGuides.some(g => g.guideSlug === 'lakh-crore-to-million-billion'))
 
-    const numberBaseGuides = getGuidesForCategory('number-base')
-    assert.equal(numberBaseGuides.length, 1, 'number-base category must have 1 guide (binary-hex-ieee-754-guide)')
+    const numberBaseGuides = getGuidesForCategory('data')
+    assert.equal(numberBaseGuides.length, 1, 'data category must have 1 guide (binary-hex-ieee-754-guide)')
     assert.ok(numberBaseGuides.some(g => g.guideSlug === 'binary-hex-ieee-754-guide'))
 
     // Merged categories no longer return guides
@@ -75,8 +76,8 @@ describe('Phase 3 Step 4: Guide Relationship Architecture & Internal Linking', (
     assert.ok(pkGuide, 'lakh-to-m-std must resolve to a guide')
     assert.equal(pkGuide.guideSlug, 'lakh-crore-to-million-billion')
 
-    const numBaseGuide = getGuideForPair('number-base', 'bin-to-dec')
-    assert.ok(numBaseGuide, 'bin-to-dec must resolve to a guide')
+    const numBaseGuide = getGuideForPair('data', 'bits-to-bytes')
+    assert.ok(numBaseGuide, 'bits-to-bytes must resolve to a guide')
     assert.equal(numBaseGuide.guideSlug, 'binary-hex-ieee-754-guide')
 
     // Merged/unrelated pair returns undefined
@@ -102,6 +103,7 @@ describe('Phase 3 Step 4: Guide Relationship Architecture & Internal Linking', (
 
     const numBaseGuideHtml = fs.readFileSync(path.join(distDir, 'guides/binary-hex-ieee-754-guide.html'), 'utf-8')
     assert.ok(numBaseGuideHtml.includes('/blog/digital-data-storage-units-guide'), 'binary-hex guide HTML must link to related blog article')
+    assert.ok(numBaseGuideHtml.includes(NUMBER_BASE_TOOL) && numBaseGuideHtml.includes(IEEE_754_TOOL), 'binary-hex guide HTML must link to the Tools Hub converters')
   })
 })
 

@@ -94,11 +94,6 @@
   <url><loc>https://converter.numanxstudio.com/convert/fuel/l-100km-to-mpg-us</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/fuel/mpg-uk-to-mpg-us</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/fuel/mpg-us-to-l-100km</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/ieee-754</loc><priority>0.85</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/ieee-754/dec-real-to-fp32</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/ieee-754/dec-real-to-fp64</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/ieee-754/fp32-to-dec-real</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/ieee-754/hex-float-to-fp32</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/illuminance</loc><priority>0.85</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/illuminance/foot-candle-to-lux</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/illuminance/lux-to-foot-candle</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
@@ -140,15 +135,6 @@
   <url><loc>https://converter.numanxstudio.com/convert/matrix-format/json-2d-to-csv</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/matrix-format/matlab-to-numpy</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/matrix-format/numpy-to-latex-b</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/number-base</loc><priority>0.85</priority><changefreq>weekly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/number-base/bin-to-dec</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/number-base/bin-to-gray</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/number-base/bin-to-hex</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/number-base/dec-to-bcd</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/number-base/dec-to-bin</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/number-base/dec-to-hex</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/number-base/hex-to-bin</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/number-base/hex-to-dec</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/pk-gpa</loc><priority>0.85</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/pk-gpa/gpa5-to-hec-gpa4</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/pk-gpa/hec-gpa4-to-percentage</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
@@ -219,7 +205,6 @@
   <url><loc>https://converter.numanxstudio.com/convert/torque/pound-foot-to-pound-inch</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/typography</loc><priority>0.85</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/typography/pixel-to-point</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://converter.numanxstudio.com/convert/typography/pixel-to-root-em</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/viscosity</loc><priority>0.85</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/viscosity/centipoise-to-millipascal-second</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://converter.numanxstudio.com/convert/viscosity/centipoise-to-pascal-second</loc><priority>0.75</priority><changefreq>monthly</changefreq></url>

@@ -24,7 +24,7 @@ export default function GuidesHub() {
       } else if (selectedFilter === 'Engineering & Physics') {
         matchesFilter = ['length', 'temp', 'pressure', 'power'].includes(guide.relatedCat)
       } else if (selectedFilter === 'Computing & Math') {
-        matchesFilter = ['number-base', 'ieee-754', 'statistics'].includes(guide.relatedCat)
+        matchesFilter = ['data', 'statistics'].includes(guide.relatedCat)
       } else if (selectedFilter === 'Everyday & Culinary') {
         matchesFilter = ['cooking', 'mass', 'length'].includes(guide.relatedCat)
       }

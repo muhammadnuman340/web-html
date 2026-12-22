@@ -36,7 +36,7 @@ export const SITE = {
   url: `${getSiteUrl()}/`,
   defaultTitle: 'Omega X Converter — Universal Unit Calculator',
   defaultDescription:
-    'Free universal unit converter platform with 35 categories, 315 units, formula charts, and instant precision.',
+    'Free universal unit converter platform with 33 categories, 302 units, formula charts, and instant precision.',
   license: 'https://creativecommons.org/licenses/by/4.0/',
 }
 

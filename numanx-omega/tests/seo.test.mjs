@@ -500,39 +500,6 @@ var Categories = [
     ]
   },
   {
-    id: "number-base",
-    lb: "Number Base",
-    ic: "\u{1F522}",
-    cl: "#00bcd4",
-    sp: true,
-    al: ["radix", "binary", "hexadecimal", "octal", "decimal", "base conversion", "gray code", "bcd"],
-    un: [
-      { id: "dec", lb: "Decimal (Base 10)", r: 1, s: "M", al: ["base 10", "denary"] },
-      { id: "bin", lb: "Binary (Base 2)", s: "S", al: ["base 2"] },
-      { id: "oct", lb: "Octal (Base 8)", s: "S", al: ["base 8"] },
-      { id: "hex", lb: "Hexadecimal (Base 16)", s: "S", al: ["base 16", "hex"] },
-      { id: "base32", lb: "Base 32", s: "S" },
-      { id: "base36", lb: "Base 36", s: "S" },
-      { id: "bcd", lb: "BCD (8421 Binary Coded)", s: "S" },
-      { id: "gray", lb: "Gray Code (Reflected Binary)", s: "S" }
-    ]
-  },
-  {
-    id: "ieee-754",
-    lb: "IEEE-754 Float",
-    ic: "\u{1F9EE}",
-    cl: "#ff9800",
-    sp: true,
-    al: ["floating point", "fp16", "fp32", "fp64", "single precision", "double precision", "half precision", "hex float"],
-    un: [
-      { id: "dec_real", lb: "Decimal Real Number", r: 1, s: "M" },
-      { id: "fp16", lb: "FP16 Half Precision (1-5-10)", s: "S" },
-      { id: "fp32", lb: "FP32 Single Precision (1-8-23)", s: "S" },
-      { id: "fp64", lb: "FP64 Double Precision (1-11-52)", s: "S" },
-      { id: "hex_float", lb: "Hexadecimal Float (0x...)", s: "S" }
-    ]
-  },
-  {
     id: "pk-numbering",
     lb: "South Asian Numbering",
     ic: "\u{1F3E6}",
@@ -684,7 +651,7 @@ var SITE = {
   organization: "NumanX Studio",
   url: `${getSiteUrl()}/`,
   defaultTitle: "Omega X Converter \u2014 Universal Unit Calculator",
-  defaultDescription: "Free universal unit converter platform with 35 categories, 315 units, formula charts, and instant precision.",
+  defaultDescription: "Free universal unit converter platform with 33 categories, 302 units, formula charts, and instant precision.",
   license: "https://creativecommons.org/licenses/by/4.0/"
 };
 function normalizePath(path3 = "") {
@@ -870,19 +837,6 @@ function convertStatistics(v, from, to) {
   }
   return cleanFloat(p * 100, 2);
 }
-function convertNumberBase(v, from, to) {
-  if (from === to) return cleanFloat(v);
-  let dec = Math.floor(v);
-  if (from === "bin") {
-    dec = parseInt(String(Math.abs(Math.floor(v))), 2) || 0;
-  } else if (from === "oct") {
-    dec = parseInt(String(Math.abs(Math.floor(v))), 8) || 0;
-  }
-  if (to === "dec") return dec;
-  if (to === "bin") return parseInt(dec.toString(2), 10) || 0;
-  if (to === "oct") return parseInt(dec.toString(8), 10) || 0;
-  return dec;
-}
 function convert(v, catId, fromId, toId) {
   const cat = getCategory(catId);
   if (!cat || v !== 0 && !v || !Number.isFinite(v)) return null;
@@ -890,8 +844,6 @@ function convert(v, catId, fromId, toId) {
   if (cat.id === "fuel") return convertFuel(v, fromId, toId);
   if (cat.id === "pk-gpa") return convertPkGpa(v, fromId, toId);
   if (cat.id === "statistics") return convertStatistics(v, fromId, toId);
-  if (cat.id === "number-base") return convertNumberBase(v, fromId, toId);
-  if (cat.id === "ieee-754") return 1;
   if (cat.id === "matrix-format") return 1;
   const fu = getUnit(cat, fromId);
   const tu = getUnit(cat, toId);
@@ -1440,46 +1392,6 @@ var categoryContent = {
       { q: "What is the viscosity of common fluids?", a: "Water at 20 \xB0C is ~1 cP; olive oil is ~80 cP; motor oil SAE 30 is ~200 cP; honey is ~10,000 cP; and peanut butter is ~250,000 cP." }
     ]
   },
-  "number-base": {
-    title: "Number Base Converter \u2014 Binary, Hexadecimal, Octal & Decimal Radix",
-    metaDesc: "Convert numbers across Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16). Supports Gray code, BCD, and two's complement.",
-    h1: "Number Base & Radix Precision Converter",
-    intro: "Convert integers between number bases instantly. Supports binary (base 2), octal (base 8), decimal (base 10), hexadecimal (base 16), base 32, base 36, Gray code, and BCD. Designed for computer scientists, embedded firmware engineers, and digital electronics designers.",
-    popularPairs: [
-      { from: "bin", to: "dec", desc: "bin \u2192 dec \u2014 binary base-2 to decimal base-10 radix conversion" },
-      { from: "dec", to: "bin", desc: "dec \u2192 bin \u2014 decimal integer to binary bit sequence" },
-      { from: "hex", to: "dec", desc: "hex \u2192 dec \u2014 hexadecimal base-16 to decimal base-10 conversion" },
-      { from: "dec", to: "hex", desc: "dec \u2192 hex \u2014 decimal integer to hexadecimal representation" },
-      { from: "bin", to: "hex", desc: "bin \u2192 hex \u2014 binary 4-bit nibbles to hexadecimal characters" },
-      { from: "hex", to: "bin", desc: "hex \u2192 bin \u2014 hexadecimal characters to 4-bit binary nibbles" },
-      { from: "dec", to: "bcd", desc: "dec \u2192 bcd \u2014 decimal integer to 8421 binary-coded decimal" },
-      { from: "bin", to: "gray", desc: "bin \u2192 gray \u2014 natural binary to reflected Gray code" }
-    ],
-    useCases: ["Firmware & embedded systems", "Network subnetting & IP address calculation", "Web colors & RGB/hex mapping", "Computer architecture coursework"],
-    formula: "Decimal value = Sum(digit \xD7 base^position). Hexadecimal utilizes digits 0-9 and A-F representing values 10-15.",
-    faq: [
-      { q: "How do you convert decimal to binary?", a: "Divide the decimal integer by 2 repeatedly and record the remainders in reverse order. For example, 13 \xF7 2 = 6 rem 1, 6 \xF7 2 = 3 rem 0, 3 \xF7 2 = 1 rem 1, 1 \xF7 2 = 0 rem 1. Reading bottom to top gives 1101." },
-      { q: "Why is hexadecimal so common in computing?", a: "Each hexadecimal digit represents exactly 4 binary bits (one nibble). Two hexadecimal digits represent exactly 8 bits (one byte), making hex much more compact and human-readable than long binary strings." }
-    ]
-  },
-  "ieee-754": {
-    title: "IEEE-754 Floating-Point Converter \u2014 FP16, FP32, FP64 & Hex Float",
-    metaDesc: "Interactive IEEE-754 floating point converter. Inspect sign bit, exponent bias, and mantissa precision for FP16, FP32 single, and FP64 double.",
-    h1: "IEEE-754 Floating-Point Visualizer & Bitfield Inspector",
-    intro: "Analyze IEEE-754 floating point representations. Visualizes the sign bit, biased exponent, and mantissa for 16-bit half precision, 32-bit single precision, and 64-bit double precision. Identifies subnormals, infinities, and special Not-a-Number representations.",
-    popularPairs: [
-      { from: "dec_real", to: "fp32", desc: "real \u2192 fp32 \u2014 decimal real number to 32-bit single precision IEEE-754" },
-      { from: "fp32", to: "dec_real", desc: "fp32 \u2192 real \u2014 32-bit single precision bitfield to decimal real" },
-      { from: "dec_real", to: "fp64", desc: "real \u2192 fp64 \u2014 decimal real number to 64-bit double precision IEEE-754" },
-      { from: "hex_float", to: "fp32", desc: "0x hex \u2192 fp32 \u2014 hexadecimal bit representation to IEEE-754 single float" }
-    ],
-    useCases: ["Graphics programming & shaders", "Machine learning quantization (FP16 / BF16)", "Numerical analysis & rounding error debugging", "Compilers & runtime engineering"],
-    formula: "Value = (-1)^sign \xD7 2^(exponent - bias) \xD7 (1 + mantissa). Bias is 127 for FP32 and 1023 for FP64.",
-    faq: [
-      { q: "What is the IEEE-754 single precision structure?", a: "FP32 consists of 32 bits: 1 sign bit, 8 exponent bits (with bias 127), and 23 fraction/mantissa bits, providing ~7 decimal digits of precision." },
-      { q: "Why do floating point calculations have rounding errors?", a: "Many decimal fractions like 0.1 cannot be represented as finite terminating fractions in binary base 2, just as 1/3 cannot terminate in base 10." }
-    ]
-  },
   "pk-numbering": {
     title: "South Asian Numbering Converter \u2014 Lakh, Crore, Arab & Kharab",
     metaDesc: "Convert between Pakistani & Indian Lakh, Crore, Arab, Kharab and Western Millions, Billions, and Trillions. Free deterministic financial converter.",
@@ -1584,8 +1496,7 @@ var categoryContent = {
     h1: "Typography & CSS Layout Scale Converter",
     intro: "Convert font sizes and digital layout dimensions across CSS, print, and screen units. Translate between CSS Pixels (px), Points (pt), Root EM (rem), EM (em), Picas (pc), and Millimeters (mm) based on the W3C CSS Values and Units Module Level 3 standard (96 CSS pixels per inch, 16px root font default).",
     popularPairs: [
-      { from: "Pixel", to: "Point", desc: "px \u2192 pt \u2014 web design to print layout translation" },
-      { from: "Pixel", to: "Root EM", desc: "px \u2192 rem \u2014 responsive CSS typography & design tokens" }
+      { from: "Pixel", to: "Point", desc: "px \u2192 pt \u2014 web design to print layout translation" }
     ],
     useCases: ["Responsive web development (px\u2194rem)", "UI/UX design systems & Figma tokens (px\u2194pt)", "Print design & desktop publishing (pt\u2194pc, mm)", "Mobile app typography scaling (pt\u2194px)", "Accessible web typography audits"],
     formula: "At 96 DPI: 1 inch = 96 px = 72 pt = 6 picas. Therefore 1 pt = 4/3 px (approx. 1.3333 px). Assuming 16px browser base font: 1 rem = 16 px.",
@@ -1725,7 +1636,7 @@ var guideContent = {
       { label: "Cups to Grams Cooking Guide", slug: "cups-to-grams" },
       { label: "Lakh & Crore to Million & Billion Converter", slug: "lakh-crore-to-million-billion" }
     ],
-    relatedCat: "number-base"
+    relatedCat: "data"
   }
 };
 
@@ -3657,10 +3568,6 @@ var PAIR_USE_CASES = {
   "typography:pixel-to-point": [
     { domain: "Digital UI Design to Print Layout Translation", context: "Translating web application UI components (Figma/CSS 96 DPI) into desktop publishing points (72 DPI) for print manuals." },
     { domain: "Mobile App Typography & Vector Rendering", context: "Harmonizing raster screen layout dimensions with vector font point sizes across iOS and Android design tokens." }
-  ],
-  "typography:pixel-to-root-em": [
-    { domain: "Responsive Web Design & Accessible CSS Typography", context: "Converting static Figma pixel mockups into scalable, accessible rem units based on browser root font sizes." },
-    { domain: "Design System Token Automation & Theme Engine", context: "Generating fluid typography clamp scales and layout spacing tokens for modern responsive frontend frameworks." }
   ]
 };
 function getPairEditorial(cat, u1, u2, pairParam) {
@@ -3754,21 +3661,11 @@ function getPairEditorial(cat, u1, u2, pairParam) {
       calculationRule = `To convert cricket overs to true decimal overs, take completed overs and add remainder balls divided by 6.`;
       inverseSummary = `1.00 true decimal over equals exactly 1.0 cricket over (6 balls).`;
     }
-  } else if (cat.id === "ieee-754") {
-    formulaDisplay = "Value = (-1)^sign \xD7 2^(exponent - bias) \xD7 (1 + mantissa)";
-    summary = `Converts ${l1} to ${l2} with sign, exponent, and mantissa bitfields.`;
-    calculationRule = `To convert between decimal real values and IEEE-754 representations, extract the sign bit, calculate the biased exponent, and determine the normalized mantissa bits.`;
-    inverseSummary = `Converts ${l2} back to ${l1} with exact precision bitfield decoding.`;
   } else if (cat.id === "matrix-format") {
     formulaDisplay = "Format Mapping: Parser Tokenizer \u2192 Structural AST \u2192 Target Matrix Syntax";
     summary = `Converts ${l1} matrix syntax into ${l2} array representation.`;
     calculationRule = `To convert between matrix representations, parse row tokens, format column delimiters, and wrap in target syntax brackets.`;
     inverseSummary = `Converts ${l2} representation back to ${l1} matrix syntax.`;
-  } else if (cat.id === "number-base") {
-    formulaDisplay = "Decimal Value = Sum(Digit \xD7 Radix^Position)";
-    summary = `1 ${l1} corresponds to ${unitRatio !== null ? fmt(unitRatio, 4) : "1"} ${l2}.`;
-    calculationRule = `To convert between number bases, convert the source radix to decimal via Horner\u2019s polynomial method, then repeatedly divide by the target radix.`;
-    inverseSummary = `1 ${l2} corresponds to ${inverseUnitRatio !== null ? fmt(inverseUnitRatio, 4) : "1"} ${l1}.`;
   } else if (cat.id === "pk-gpa") {
     formulaDisplay = "Linear Grade-Band Mapping: Percentage Marks \u2194 4.00 CGPA Scale";
     summary = `1 ${l1} corresponds to ${unitRatio !== null ? fmt(unitRatio, 4) : "1"} ${l2}.`;
@@ -3849,12 +3746,8 @@ function getPairEditorial(cat, u1, u2, pairParam) {
     } else {
       workedExampleAnswer = `To convert 14.3 overs to true decimal overs: 14 + (3 \xF7 6) = 14 + 0.50 = 14.50 true decimal overs.`;
     }
-  } else if (cat.id === "ieee-754") {
-    workedExampleAnswer = `For decimal 1.0: Sign = 0 (+), Exponent = 127 (01111111 binary), Mantissa = 0. In hex, this yields 0x3F800000.`;
   } else if (cat.id === "matrix-format") {
     workedExampleAnswer = `To convert a 2\xD72 CSV grid "1, 2\\n3, 4" into LaTeX bmatrix: wrap rows in \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}.`;
-  } else if (cat.id === "number-base") {
-    workedExampleAnswer = `To convert decimal 13 to binary: 13 \xF7 2 = 6 rem 1, 6 \xF7 2 = 3 rem 0, 3 \xF7 2 = 1 rem 1, 1 \xF7 2 = 0 rem 1. Reading remainders bottom to top gives binary 1101.`;
   } else if (cat.id === "pk-gpa") {
     workedExampleAnswer = `Under the linear grade-band approximation, 85% yields a 4.00 CGPA, 73.33% yields a 3.00 CGPA, and 61.67% yields a 2.00 CGPA. Using CGPA \xD7 25, 3.00 yields 75.00%.`;
   } else if (cat.id === "statistics") {
@@ -4253,10 +4146,10 @@ describe("SEO Architecture: Canonical URL & Alias Resolution", () => {
     assert.equal(canonicalUrl("/weight"), `${origin}/convert/mass`);
     assert.equal(canonicalUrl("/convert/length/meter-to-feet"), `${origin}/convert/length/meter-to-feet`);
   });
-  it("resolves canonical category routes to /convert/:id for all 35 categories", () => {
+  it("resolves canonical category routes to /convert/:id for all 33 categories", () => {
     const origin = getSiteUrl();
     const categories = getAllCategories();
-    assert.equal(categories.length, 35);
+    assert.equal(categories.length, 33);
     for (const cat of categories) {
       const canonical = canonicalUrl(`/convert/${cat.id}`);
       assert.equal(
@@ -4351,7 +4244,7 @@ describe("SEO Architecture: XML Sitemap Generator", () => {
     assert.ok(xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
     assert.ok(xml.trimEnd().endsWith("</urlset>"));
   });
-  it("includes all 35 canonical category URLs", () => {
+  it("includes all 33 canonical category URLs", () => {
     const entries = generateSitemapEntries();
     const locs = new Set(entries.map((e) => e.loc));
     const categories = getAllCategories();

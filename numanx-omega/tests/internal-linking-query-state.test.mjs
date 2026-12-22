@@ -1,5 +1,13 @@
 // tests/internal-linking-query-state.test.ts
 import { test, describe } from "node:test";
+
+// src/config/movedToHub.ts
+var HUB_TOOLS = "https://toolshub.numanxstudio.com/tools";
+var NUMBER_BASE_TOOL = `${HUB_TOOLS}/number-base-converter/`;
+var IEEE_754_TOOL = `${HUB_TOOLS}/ieee-754-converter/`;
+var PX_TO_REM_TOOL = `${HUB_TOOLS}/px-to-rem-converter/`;
+
+// tests/internal-linking-query-state.test.ts
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -37,14 +45,18 @@ var GUIDE_RELATIONSHIPS = [
   {
     guideSlug: "binary-hex-ieee-754-guide",
     title: "Binary, Hex & IEEE-754 Float Guide",
-    categoryId: "number-base",
-    categoryName: "Number Base",
-    categoryPath: "/convert/number-base",
-    pairSlug: "bin-to-dec",
-    pairPath: "/convert/number-base/bin-to-dec",
-    pairLabel: "Binary to Decimal",
-    fromUnit: "bin_radix",
-    toUnit: "hex_radix",
+    categoryId: "data",
+    categoryName: "Data Storage",
+    categoryPath: "/convert/data",
+    pairSlug: "bits-to-bytes",
+    pairPath: "/convert/data/bits-to-bytes",
+    pairLabel: "Bits to Bytes",
+    fromUnit: "bit",
+    toUnit: "B",
+    externalTools: [
+      { label: "Number Base Converter", url: NUMBER_BASE_TOOL },
+      { label: "IEEE 754 Float Converter", url: IEEE_754_TOOL }
+    ],
     relatedPostSlugs: [
       "digital-data-storage-units-guide"
     ]
@@ -569,39 +581,6 @@ var Categories = [
     ]
   },
   {
-    id: "number-base",
-    lb: "Number Base",
-    ic: "\u{1F522}",
-    cl: "#00bcd4",
-    sp: true,
-    al: ["radix", "binary", "hexadecimal", "octal", "decimal", "base conversion", "gray code", "bcd"],
-    un: [
-      { id: "dec", lb: "Decimal (Base 10)", r: 1, s: "M", al: ["base 10", "denary"] },
-      { id: "bin", lb: "Binary (Base 2)", s: "S", al: ["base 2"] },
-      { id: "oct", lb: "Octal (Base 8)", s: "S", al: ["base 8"] },
-      { id: "hex", lb: "Hexadecimal (Base 16)", s: "S", al: ["base 16", "hex"] },
-      { id: "base32", lb: "Base 32", s: "S" },
-      { id: "base36", lb: "Base 36", s: "S" },
-      { id: "bcd", lb: "BCD (8421 Binary Coded)", s: "S" },
-      { id: "gray", lb: "Gray Code (Reflected Binary)", s: "S" }
-    ]
-  },
-  {
-    id: "ieee-754",
-    lb: "IEEE-754 Float",
-    ic: "\u{1F9EE}",
-    cl: "#ff9800",
-    sp: true,
-    al: ["floating point", "fp16", "fp32", "fp64", "single precision", "double precision", "half precision", "hex float"],
-    un: [
-      { id: "dec_real", lb: "Decimal Real Number", r: 1, s: "M" },
-      { id: "fp16", lb: "FP16 Half Precision (1-5-10)", s: "S" },
-      { id: "fp32", lb: "FP32 Single Precision (1-8-23)", s: "S" },
-      { id: "fp64", lb: "FP64 Double Precision (1-11-52)", s: "S" },
-      { id: "hex_float", lb: "Hexadecimal Float (0x...)", s: "S" }
-    ]
-  },
-  {
     id: "pk-numbering",
     lb: "South Asian Numbering",
     ic: "\u{1F3E6}",
@@ -821,7 +800,7 @@ var guideContent = {
       { label: "Cups to Grams Cooking Guide", slug: "cups-to-grams" },
       { label: "Lakh & Crore to Million & Billion Converter", slug: "lakh-crore-to-million-billion" }
     ],
-    relatedCat: "number-base"
+    relatedCat: "data"
   }
 };
 
@@ -885,7 +864,7 @@ var SITE = {
   organization: "NumanX Studio",
   url: `${getSiteUrl()}/`,
   defaultTitle: "Omega X Converter \u2014 Universal Unit Calculator",
-  defaultDescription: "Free universal unit converter platform with 35 categories, 315 units, formula charts, and instant precision.",
+  defaultDescription: "Free universal unit converter platform with 33 categories, 302 units, formula charts, and instant precision.",
   license: "https://creativecommons.org/licenses/by/4.0/"
 };
 function normalizePath(path2 = "") {
@@ -1376,12 +1355,12 @@ function buildPairSchema(category, u1, u2, unitRatio, inverseUnitRatio, pairPara
 // tests/internal-linking-query-state.test.ts
 var distDir = path.resolve(process.cwd(), "dist");
 describe("Phase 3 Step 4: Guide Relationship Architecture & Internal Linking", () => {
-  test("all 3 guides have valid category relationships in the 36-category registry", () => {
+  test("all 3 guides have valid category relationships in the 33-category registry", () => {
     assert.equal(GUIDE_RELATIONSHIPS.length, 3, "Exactly 3 kept guides must be registered (12 merged/removed)");
     const categoryIds = new Set(Categories.map((c) => c.id));
     for (const rel of GUIDE_RELATIONSHIPS) {
       assert.ok(guideContent[rel.guideSlug], `Guide ${rel.guideSlug} must exist in guideContent`);
-      assert.ok(categoryIds.has(rel.categoryId), `Category ${rel.categoryId} must exist in 36-category registry`);
+      assert.ok(categoryIds.has(rel.categoryId), `Category ${rel.categoryId} must exist in 33-category registry`);
       assert.equal(rel.categoryPath, `/convert/${rel.categoryId}`, "Category path must be canonical");
     }
   });
@@ -1392,15 +1371,15 @@ describe("Phase 3 Step 4: Guide Relationship Architecture & Internal Linking", (
       assert.ok(!rel.pairPath.includes("//"), `Pair path must not contain double slashes: ${rel.pairPath}`);
     }
   });
-  test("category-to-guide lookup resolves matching guides for cooking, pk-numbering, and number-base", () => {
+  test("category-to-guide lookup resolves matching guides for cooking, pk-numbering, and data", () => {
     const cookingGuides = getGuidesForCategory("cooking");
     assert.equal(cookingGuides.length, 1, "Cooking category must have 1 guide (cups-to-grams)");
     assert.ok(cookingGuides.some((g) => g.guideSlug === "cups-to-grams"));
     const pkGuides = getGuidesForCategory("pk-numbering");
     assert.equal(pkGuides.length, 1, "pk-numbering category must have 1 guide (lakh-crore-to-million-billion)");
     assert.ok(pkGuides.some((g) => g.guideSlug === "lakh-crore-to-million-billion"));
-    const numberBaseGuides = getGuidesForCategory("number-base");
-    assert.equal(numberBaseGuides.length, 1, "number-base category must have 1 guide (binary-hex-ieee-754-guide)");
+    const numberBaseGuides = getGuidesForCategory("data");
+    assert.equal(numberBaseGuides.length, 1, "data category must have 1 guide (binary-hex-ieee-754-guide)");
     assert.ok(numberBaseGuides.some((g) => g.guideSlug === "binary-hex-ieee-754-guide"));
     assert.equal(getGuidesForCategory("length").length, 0);
     assert.equal(getGuidesForCategory("mass").length, 0);
@@ -1413,8 +1392,8 @@ describe("Phase 3 Step 4: Guide Relationship Architecture & Internal Linking", (
     const pkGuide = getGuideForPair("pk-numbering", "lakh-to-m-std");
     assert.ok(pkGuide, "lakh-to-m-std must resolve to a guide");
     assert.equal(pkGuide.guideSlug, "lakh-crore-to-million-billion");
-    const numBaseGuide = getGuideForPair("number-base", "bin-to-dec");
-    assert.ok(numBaseGuide, "bin-to-dec must resolve to a guide");
+    const numBaseGuide = getGuideForPair("data", "bits-to-bytes");
+    assert.ok(numBaseGuide, "bits-to-bytes must resolve to a guide");
     assert.equal(numBaseGuide.guideSlug, "binary-hex-ieee-754-guide");
     const kmToMilesGuide = getGuideForPair("length", "meter-to-feet");
     assert.equal(kmToMilesGuide, void 0);
@@ -1432,6 +1411,7 @@ describe("Phase 3 Step 4: Guide Relationship Architecture & Internal Linking", (
     assert.ok(guideHtml.includes("/convert/cooking"), "cups-to-grams guide HTML must link to cooking category");
     const numBaseGuideHtml = fs.readFileSync(path.join(distDir, "guides/binary-hex-ieee-754-guide.html"), "utf-8");
     assert.ok(numBaseGuideHtml.includes("/blog/digital-data-storage-units-guide"), "binary-hex guide HTML must link to related blog article");
+    assert.ok(numBaseGuideHtml.includes(NUMBER_BASE_TOOL) && numBaseGuideHtml.includes(IEEE_754_TOOL), "binary-hex guide HTML must link to the Tools Hub converters");
   });
 });
 describe("Phase 3 Step 4: Pair ?val= Query-State Parsing & Canonical Invariants", () => {
