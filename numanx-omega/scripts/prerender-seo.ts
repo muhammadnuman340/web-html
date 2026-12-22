@@ -6,7 +6,7 @@
  * for every public indexable route in the XML sitemap:
  * - 1 Home route (dist/index.html)
  * - 8 Core public pages (/about, /blog, /calculator, /categories, /converter, /formulas, /health, /sitemap)
- * - 35 Canonical Category Landing pages (/convert/:category)
+ * - 33 Canonical Category Landing pages (/convert/:category)
  * - 99 Curated Popular Pair pages (/convert/:category/:pair)
  * - 6 Educational Guides (/guides/:slug)
  * - 6 Blog Articles (/blog/:slug)
@@ -209,7 +209,7 @@ const homeStaticHtml = `
 
     <section aria-labelledby="categories-heading" style="margin-bottom:2.5rem;">
       <h2 id="categories-heading" style="font-size:1.4rem;font-weight:600;margin-bottom:1rem;border-bottom:2px solid #eee;padding-bottom:0.5rem;">
-        35 Metrology & Conversion Categories
+        33 Metrology & Conversion Categories
       </h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;">
         ${Categories.map(cat => `
@@ -312,7 +312,7 @@ const corePages: PrerenderPageConfig[] = [
         </section>
         <section>
           <h2>Explore Omega X</h2>
-          <p><a href="/converter">Universal Converter</a> · <a href="/categories">All 35 Categories</a> · <a href="/formulas">Formulas Reference</a> · <a href="/sitemap">HTML Sitemap</a></p>
+          <p><a href="/converter">Universal Converter</a> · <a href="/categories">All 33 Categories</a> · <a href="/formulas">Formulas Reference</a> · <a href="/sitemap">HTML Sitemap</a></p>
         </section>
       </main>
     `,
@@ -443,7 +443,7 @@ const corePages: PrerenderPageConfig[] = [
         <header>
           <h1 style="font-size:2rem;font-weight:700;">Measurement & Conversion Categories</h1>
           <p style="font-size:1.1rem;color:#555;line-height:1.6;">
-            Omega X supports 35 measurement categories across metric, imperial, astronomical, and scientific unit standards. Select any category below to access dedicated conversion tools and metrology charts.
+            Omega X supports 33 measurement categories across metric, imperial, astronomical, and scientific unit standards. Select any category below to access dedicated conversion tools and metrology charts.
           </p>
         </header>
         <section>
@@ -484,7 +484,7 @@ const corePages: PrerenderPageConfig[] = [
         <header>
           <h1 style="font-size:2rem;font-weight:700;">Universal Unit Converter</h1>
           <p style="font-size:1.1rem;color:#555;line-height:1.6;">
-            Convert across 35 measurement categories with sub-nanometer precision. Supports natural language queries (e.g., "5 feet 10 inches in cm", "100 km/h in mph") and architectural tape measure fractions.
+            Convert across 33 measurement categories with sub-nanometer precision. Supports natural language queries (e.g., "5 feet 10 inches in cm", "100 km/h in mph") and architectural tape measure fractions.
           </p>
         </header>
         <section>
@@ -589,7 +589,7 @@ const corePages: PrerenderPageConfig[] = [
         </section>
 
         <section>
-          <h2>35 Measurement Categories</h2>
+          <h2>33 Measurement Categories</h2>
           <ul style="columns:3;">
             ${Categories.map(cat => `
               <li><a href="/convert/${cat.id}">${cat.lb} Converter</a></li>
@@ -1025,9 +1025,16 @@ for (const guide of Object.values(guideContent)) {
       </header>
 
       <section aria-labelledby="convert-heading" style="border:1px solid #e2e8f0;border-radius:8px;padding:1.25rem;background:#f8fafc;margin-bottom:1rem;">
+        ${rel?.externalTools ? `
+        <h2 id="convert-heading" style="font-size:1.15rem;margin-top:0;">Try it with a tool</h2>
+        <ul style="padding-left:1.25rem;margin:0;line-height:1.8;">
+          ${rel.externalTools.map(tool => `<li><a href="${tool.url}" style="color:#0066cc;font-weight:600;">${escapeHtml(tool.label)}</a></li>`).join('')}
+        </ul>
+        ` : `
         <h2 id="convert-heading" style="font-size:1.15rem;margin-top:0;">⚡ Interactive Conversion Calculator</h2>
         <p style="font-size:0.95rem;color:#555;">Use our real-time metrology engine to calculate exact conversions for <strong>${guide.h1}</strong>.</p>
         ${rel ? `<p style="margin:0;"><a href="${rel.pairPath}" style="display:inline-block;padding:0.5rem 1rem;background:#0066cc;color:#fff;text-decoration:none;border-radius:6px;font-size:0.9rem;font-weight:600;">Launch Interactive ${rel.pairLabel} Converter &rarr;</a></p>` : ''}
+        `}
       </section>
 
       <section aria-labelledby="formula-heading" style="border:1px solid #ddd;border-radius:8px;padding:1.25rem;background:#fafafa;">
@@ -1077,7 +1084,7 @@ for (const guide of Object.values(guideContent)) {
         </div>
       </section>
 
-      ${rel ? `
+      ${rel && !rel.externalTools ? `
         <section aria-labelledby="interactive-pair-heading" style="border:1px solid #ddd;border-radius:8px;padding:1.25rem;">
           <h2 id="interactive-pair-heading" style="font-size:1.25rem;font-weight:600;margin-bottom:0.75rem;">Interactive Pair Converter & Category Directory</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:0.75rem;">
@@ -1248,7 +1255,7 @@ console.log('⚡ Prerendering 404 page (dist/404.html) ...')
 renderAndWritePage({
   routePath: '/404',
   title: 'Page Not Found (404)',
-  description: 'The page you requested does not exist or has been moved. Explore 35 unit conversion categories or return home.',
+  description: 'The page you requested does not exist or has been moved. Explore 33 unit conversion categories or return home.',
   staticBodyHtml: `
     <main style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:55vh;padding:3rem 1rem;font-family:system-ui,-apple-system,sans-serif;text-align:center;">
       <div style="font-size:4rem;font-weight:900;color:#2563eb;font-family:monospace;letter-spacing:0.05em;" aria-hidden="true">404</div>

@@ -139,6 +139,6 @@ export const guideContent: Record<string, {
       { label: 'Cups to Grams Cooking Guide', slug: 'cups-to-grams' },
       { label: 'Lakh & Crore to Million & Billion Converter', slug: 'lakh-crore-to-million-billion' },
     ],
-    relatedCat: 'number-base',
+    relatedCat: 'data',
   },
 }

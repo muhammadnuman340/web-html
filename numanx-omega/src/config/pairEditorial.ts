@@ -1364,10 +1364,6 @@ const PAIR_USE_CASES: Record<string, PairEditorialUseCases[]> = {
     { domain: 'Digital UI Design to Print Layout Translation', context: 'Translating web application UI components (Figma/CSS 96 DPI) into desktop publishing points (72 DPI) for print manuals.' },
     { domain: 'Mobile App Typography & Vector Rendering', context: 'Harmonizing raster screen layout dimensions with vector font point sizes across iOS and Android design tokens.' },
   ],
-  'typography:pixel-to-root-em': [
-    { domain: 'Responsive Web Design & Accessible CSS Typography', context: 'Converting static Figma pixel mockups into scalable, accessible rem units based on browser root font sizes.' },
-    { domain: 'Design System Token Automation & Theme Engine', context: 'Generating fluid typography clamp scales and layout spacing tokens for modern responsive frontend frameworks.' },
-  ],
 }
 
 /**
@@ -1481,21 +1477,11 @@ export function getPairEditorial(
       calculationRule = `To convert cricket overs to true decimal overs, take completed overs and add remainder balls divided by 6.`
       inverseSummary = `1.00 true decimal over equals exactly 1.0 cricket over (6 balls).`
     }
-  } else if (cat.id === 'ieee-754') {
-    formulaDisplay = 'Value = (-1)^sign × 2^(exponent - bias) × (1 + mantissa)'
-    summary = `Converts ${l1} to ${l2} with sign, exponent, and mantissa bitfields.`
-    calculationRule = `To convert between decimal real values and IEEE-754 representations, extract the sign bit, calculate the biased exponent, and determine the normalized mantissa bits.`
-    inverseSummary = `Converts ${l2} back to ${l1} with exact precision bitfield decoding.`
   } else if (cat.id === 'matrix-format') {
     formulaDisplay = 'Format Mapping: Parser Tokenizer → Structural AST → Target Matrix Syntax'
     summary = `Converts ${l1} matrix syntax into ${l2} array representation.`
     calculationRule = `To convert between matrix representations, parse row tokens, format column delimiters, and wrap in target syntax brackets.`
     inverseSummary = `Converts ${l2} representation back to ${l1} matrix syntax.`
-  } else if (cat.id === 'number-base') {
-    formulaDisplay = 'Decimal Value = Sum(Digit × Radix^Position)'
-    summary = `1 ${l1} corresponds to ${unitRatio !== null ? fmt(unitRatio, 4) : '1'} ${l2}.`
-    calculationRule = `To convert between number bases, convert the source radix to decimal via Horner’s polynomial method, then repeatedly divide by the target radix.`
-    inverseSummary = `1 ${l2} corresponds to ${inverseUnitRatio !== null ? fmt(inverseUnitRatio, 4) : '1'} ${l1}.`
   } else if (cat.id === 'pk-gpa') {
     formulaDisplay = 'Linear Grade-Band Mapping: Percentage Marks ↔ 4.00 CGPA Scale'
     summary = `1 ${l1} corresponds to ${unitRatio !== null ? fmt(unitRatio, 4) : '1'} ${l2}.`
@@ -1606,12 +1592,8 @@ export function getPairEditorial(
     } else {
       workedExampleAnswer = `To convert 14.3 overs to true decimal overs: 14 + (3 ÷ 6) = 14 + 0.50 = 14.50 true decimal overs.`
     }
-  } else if (cat.id === 'ieee-754') {
-    workedExampleAnswer = `For decimal 1.0: Sign = 0 (+), Exponent = 127 (01111111 binary), Mantissa = 0. In hex, this yields 0x3F800000.`
   } else if (cat.id === 'matrix-format') {
     workedExampleAnswer = `To convert a 2×2 CSV grid "1, 2\\n3, 4" into LaTeX bmatrix: wrap rows in \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}.`
-  } else if (cat.id === 'number-base') {
-    workedExampleAnswer = `To convert decimal 13 to binary: 13 ÷ 2 = 6 rem 1, 6 ÷ 2 = 3 rem 0, 3 ÷ 2 = 1 rem 1, 1 ÷ 2 = 0 rem 1. Reading remainders bottom to top gives binary 1101.`
   } else if (cat.id === 'pk-gpa') {
     workedExampleAnswer = `Under the linear grade-band approximation, 85% yields a 4.00 CGPA, 73.33% yields a 3.00 CGPA, and 61.67% yields a 2.00 CGPA. Using CGPA × 25, 3.00 yields 75.00%.`
   } else if (cat.id === 'statistics') {

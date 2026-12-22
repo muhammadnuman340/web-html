@@ -94,6 +94,13 @@
 /history                                /                                                              301
 /blog/ai-powered-unit-conversions-in-2026 /blog                                                        301
 
+# Developer converters moved to NumanX Tools Hub
+# (pair URLs are redirected by functions/convert/[category]/[pair].ts)
+/convert/number-base                    https://toolshub.numanxstudio.com/tools/number-base-converter/  301
+/convert/number-base/                   https://toolshub.numanxstudio.com/tools/number-base-converter/  301
+/convert/ieee-754                       https://toolshub.numanxstudio.com/tools/ieee-754-converter/     301
+/convert/ieee-754/                      https://toolshub.numanxstudio.com/tools/ieee-754-converter/     301
+
 # ------------------------------------------------------------------------------
 # 2. Client-Side SPA Routes (200 Rewrites to Neutral Shell)
 # ------------------------------------------------------------------------------

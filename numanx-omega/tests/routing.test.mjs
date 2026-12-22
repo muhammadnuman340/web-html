@@ -500,39 +500,6 @@ var Categories = [
     ]
   },
   {
-    id: "number-base",
-    lb: "Number Base",
-    ic: "\u{1F522}",
-    cl: "#00bcd4",
-    sp: true,
-    al: ["radix", "binary", "hexadecimal", "octal", "decimal", "base conversion", "gray code", "bcd"],
-    un: [
-      { id: "dec", lb: "Decimal (Base 10)", r: 1, s: "M", al: ["base 10", "denary"] },
-      { id: "bin", lb: "Binary (Base 2)", s: "S", al: ["base 2"] },
-      { id: "oct", lb: "Octal (Base 8)", s: "S", al: ["base 8"] },
-      { id: "hex", lb: "Hexadecimal (Base 16)", s: "S", al: ["base 16", "hex"] },
-      { id: "base32", lb: "Base 32", s: "S" },
-      { id: "base36", lb: "Base 36", s: "S" },
-      { id: "bcd", lb: "BCD (8421 Binary Coded)", s: "S" },
-      { id: "gray", lb: "Gray Code (Reflected Binary)", s: "S" }
-    ]
-  },
-  {
-    id: "ieee-754",
-    lb: "IEEE-754 Float",
-    ic: "\u{1F9EE}",
-    cl: "#ff9800",
-    sp: true,
-    al: ["floating point", "fp16", "fp32", "fp64", "single precision", "double precision", "half precision", "hex float"],
-    un: [
-      { id: "dec_real", lb: "Decimal Real Number", r: 1, s: "M" },
-      { id: "fp16", lb: "FP16 Half Precision (1-5-10)", s: "S" },
-      { id: "fp32", lb: "FP32 Single Precision (1-8-23)", s: "S" },
-      { id: "fp64", lb: "FP64 Double Precision (1-11-52)", s: "S" },
-      { id: "hex_float", lb: "Hexadecimal Float (0x...)", s: "S" }
-    ]
-  },
-  {
     id: "pk-numbering",
     lb: "South Asian Numbering",
     ic: "\u{1F3E6}",
@@ -645,7 +612,7 @@ var STATIC_ROUTES = [
   { path: "/", label: "Home", type: "core", description: "Universal unit converter homepage" },
   { path: "/converter", label: "Universal Converter", type: "core", description: "Standard converter workspace" },
   { path: "/convert", label: "Converter Redirect", type: "core", description: "Root convert route rendering converter" },
-  { path: "/categories", label: "Browse Categories", type: "core", description: "Directory of all 35 categories" },
+  { path: "/categories", label: "Browse Categories", type: "core", description: "Directory of all 33 categories" },
   { path: "/formulas", label: "Formula Explorer", type: "feature", description: "Interactive scientific and engineering formulas" },
   { path: "/calculator", label: "Calculator", type: "feature", description: "Quick calculation and conversion interface" },
   { path: "/custom-units", label: "Custom Units", type: "utility", description: "User-defined custom unit manager" },
@@ -734,7 +701,7 @@ var SITE = {
   organization: "NumanX Studio",
   url: `${getSiteUrl()}/`,
   defaultTitle: "Omega X Converter \u2014 Universal Unit Calculator",
-  defaultDescription: "Free universal unit converter platform with 35 categories, 315 units, formula charts, and instant precision.",
+  defaultDescription: "Free universal unit converter platform with 33 categories, 302 units, formula charts, and instant precision.",
   license: "https://creativecommons.org/licenses/by/4.0/"
 };
 function normalizePath(path3 = "") {
@@ -789,6 +756,33 @@ function isIndexablePath(path3) {
     return false;
   }
   return true;
+}
+
+// src/config/movedToHub.ts
+var HUB_TOOLS = "https://toolshub.numanxstudio.com/tools";
+var NUMBER_BASE_TOOL = `${HUB_TOOLS}/number-base-converter/`;
+var IEEE_754_TOOL = `${HUB_TOOLS}/ieee-754-converter/`;
+var PX_TO_REM_TOOL = `${HUB_TOOLS}/px-to-rem-converter/`;
+var MOVED_CATEGORIES = {
+  "number-base": NUMBER_BASE_TOOL,
+  "ieee-754": IEEE_754_TOOL
+};
+var MOVED_PAIRS = {
+  "typography/pixel-to-root-em": PX_TO_REM_TOOL,
+  "typography/root-em-to-pixel": PX_TO_REM_TOOL
+};
+var REMOVED_UNITS = ["gray", "bcd"];
+function resolveMovedPair(category, pair) {
+  const cat = category.toLowerCase();
+  const slug = pair.toLowerCase();
+  const movedPair = MOVED_PAIRS[`${cat}/${slug}`];
+  if (movedPair) return { type: "redirect", url: movedPair };
+  const movedCategory = MOVED_CATEGORIES[cat];
+  if (!movedCategory) return null;
+  if (cat === "number-base" && slug.split("-").some((part) => REMOVED_UNITS.includes(part))) {
+    return { type: "gone" };
+  }
+  return { type: "redirect", url: movedCategory };
 }
 
 // scripts/generate-sitemap.ts
@@ -1337,46 +1331,6 @@ var categoryContent = {
       { q: "What is the viscosity of common fluids?", a: "Water at 20 \xB0C is ~1 cP; olive oil is ~80 cP; motor oil SAE 30 is ~200 cP; honey is ~10,000 cP; and peanut butter is ~250,000 cP." }
     ]
   },
-  "number-base": {
-    title: "Number Base Converter \u2014 Binary, Hexadecimal, Octal & Decimal Radix",
-    metaDesc: "Convert numbers across Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16). Supports Gray code, BCD, and two's complement.",
-    h1: "Number Base & Radix Precision Converter",
-    intro: "Convert integers between number bases instantly. Supports binary (base 2), octal (base 8), decimal (base 10), hexadecimal (base 16), base 32, base 36, Gray code, and BCD. Designed for computer scientists, embedded firmware engineers, and digital electronics designers.",
-    popularPairs: [
-      { from: "bin", to: "dec", desc: "bin \u2192 dec \u2014 binary base-2 to decimal base-10 radix conversion" },
-      { from: "dec", to: "bin", desc: "dec \u2192 bin \u2014 decimal integer to binary bit sequence" },
-      { from: "hex", to: "dec", desc: "hex \u2192 dec \u2014 hexadecimal base-16 to decimal base-10 conversion" },
-      { from: "dec", to: "hex", desc: "dec \u2192 hex \u2014 decimal integer to hexadecimal representation" },
-      { from: "bin", to: "hex", desc: "bin \u2192 hex \u2014 binary 4-bit nibbles to hexadecimal characters" },
-      { from: "hex", to: "bin", desc: "hex \u2192 bin \u2014 hexadecimal characters to 4-bit binary nibbles" },
-      { from: "dec", to: "bcd", desc: "dec \u2192 bcd \u2014 decimal integer to 8421 binary-coded decimal" },
-      { from: "bin", to: "gray", desc: "bin \u2192 gray \u2014 natural binary to reflected Gray code" }
-    ],
-    useCases: ["Firmware & embedded systems", "Network subnetting & IP address calculation", "Web colors & RGB/hex mapping", "Computer architecture coursework"],
-    formula: "Decimal value = Sum(digit \xD7 base^position). Hexadecimal utilizes digits 0-9 and A-F representing values 10-15.",
-    faq: [
-      { q: "How do you convert decimal to binary?", a: "Divide the decimal integer by 2 repeatedly and record the remainders in reverse order. For example, 13 \xF7 2 = 6 rem 1, 6 \xF7 2 = 3 rem 0, 3 \xF7 2 = 1 rem 1, 1 \xF7 2 = 0 rem 1. Reading bottom to top gives 1101." },
-      { q: "Why is hexadecimal so common in computing?", a: "Each hexadecimal digit represents exactly 4 binary bits (one nibble). Two hexadecimal digits represent exactly 8 bits (one byte), making hex much more compact and human-readable than long binary strings." }
-    ]
-  },
-  "ieee-754": {
-    title: "IEEE-754 Floating-Point Converter \u2014 FP16, FP32, FP64 & Hex Float",
-    metaDesc: "Interactive IEEE-754 floating point converter. Inspect sign bit, exponent bias, and mantissa precision for FP16, FP32 single, and FP64 double.",
-    h1: "IEEE-754 Floating-Point Visualizer & Bitfield Inspector",
-    intro: "Analyze IEEE-754 floating point representations. Visualizes the sign bit, biased exponent, and mantissa for 16-bit half precision, 32-bit single precision, and 64-bit double precision. Identifies subnormals, infinities, and special Not-a-Number representations.",
-    popularPairs: [
-      { from: "dec_real", to: "fp32", desc: "real \u2192 fp32 \u2014 decimal real number to 32-bit single precision IEEE-754" },
-      { from: "fp32", to: "dec_real", desc: "fp32 \u2192 real \u2014 32-bit single precision bitfield to decimal real" },
-      { from: "dec_real", to: "fp64", desc: "real \u2192 fp64 \u2014 decimal real number to 64-bit double precision IEEE-754" },
-      { from: "hex_float", to: "fp32", desc: "0x hex \u2192 fp32 \u2014 hexadecimal bit representation to IEEE-754 single float" }
-    ],
-    useCases: ["Graphics programming & shaders", "Machine learning quantization (FP16 / BF16)", "Numerical analysis & rounding error debugging", "Compilers & runtime engineering"],
-    formula: "Value = (-1)^sign \xD7 2^(exponent - bias) \xD7 (1 + mantissa). Bias is 127 for FP32 and 1023 for FP64.",
-    faq: [
-      { q: "What is the IEEE-754 single precision structure?", a: "FP32 consists of 32 bits: 1 sign bit, 8 exponent bits (with bias 127), and 23 fraction/mantissa bits, providing ~7 decimal digits of precision." },
-      { q: "Why do floating point calculations have rounding errors?", a: "Many decimal fractions like 0.1 cannot be represented as finite terminating fractions in binary base 2, just as 1/3 cannot terminate in base 10." }
-    ]
-  },
   "pk-numbering": {
     title: "South Asian Numbering Converter \u2014 Lakh, Crore, Arab & Kharab",
     metaDesc: "Convert between Pakistani & Indian Lakh, Crore, Arab, Kharab and Western Millions, Billions, and Trillions. Free deterministic financial converter.",
@@ -1481,8 +1435,7 @@ var categoryContent = {
     h1: "Typography & CSS Layout Scale Converter",
     intro: "Convert font sizes and digital layout dimensions across CSS, print, and screen units. Translate between CSS Pixels (px), Points (pt), Root EM (rem), EM (em), Picas (pc), and Millimeters (mm) based on the W3C CSS Values and Units Module Level 3 standard (96 CSS pixels per inch, 16px root font default).",
     popularPairs: [
-      { from: "Pixel", to: "Point", desc: "px \u2192 pt \u2014 web design to print layout translation" },
-      { from: "Pixel", to: "Root EM", desc: "px \u2192 rem \u2014 responsive CSS typography & design tokens" }
+      { from: "Pixel", to: "Point", desc: "px \u2192 pt \u2014 web design to print layout translation" }
     ],
     useCases: ["Responsive web development (px\u2194rem)", "UI/UX design systems & Figma tokens (px\u2194pt)", "Print design & desktop publishing (pt\u2194pc, mm)", "Mobile app typography scaling (pt\u2194px)", "Accessible web typography audits"],
     formula: "At 96 DPI: 1 inch = 96 px = 72 pt = 6 picas. Therefore 1 pt = 4/3 px (approx. 1.3333 px). Assuming 16px browser base font: 1 rem = 16 px.",
@@ -1622,7 +1575,7 @@ var guideContent = {
       { label: "Cups to Grams Cooking Guide", slug: "cups-to-grams" },
       { label: "Lakh & Crore to Million & Billion Converter", slug: "lakh-crore-to-million-billion" }
     ],
-    relatedCat: "number-base"
+    relatedCat: "data"
   }
 };
 
@@ -1946,10 +1899,10 @@ run();
 
 // tests/routing.test.ts
 describe("Task 17.1 & 17.2: Canonical Category Route Integrity", () => {
-  it("guarantees all 35 categories have a canonical route", () => {
+  it("guarantees all 33 categories have a canonical route", () => {
     const routes = getAllCategoryRoutes();
-    assert.equal(routes.length, 35, "Expected exactly 35 category route definitions");
-    assert.equal(Categories.length, 35, "Expected Categories registry to have 35 definitions");
+    assert.equal(routes.length, 33, "Expected exactly 33 category route definitions");
+    assert.equal(Categories.length, 33, "Expected Categories registry to have 33 definitions");
     for (const cat of Categories) {
       const r = routes.find((entry) => entry.categoryId === cat.id);
       assert.ok(r, `Missing route definition for category "${cat.id}"`);
@@ -2133,7 +2086,7 @@ describe("Phase 2 Step 2: Runtime Resilience, 404 Catch-All & Error Containment"
       assert.ok(!entry.loc.includes("404"), `404 route leaked into sitemap: ${entry.loc}`);
       assert.ok(!entry.loc.includes("not-found"), `Not found path leaked into sitemap: ${entry.loc}`);
     }
-    assert.equal(entries.length, 241, `Expected exactly 241 sitemap entries, got ${entries.length}`);
+    assert.equal(entries.length, 226, `Expected exactly 226 sitemap entries, got ${entries.length}`);
   });
   it("ensures /404 path is excluded by indexability policy and invalid routes fail resolution", () => {
     assert.equal(isIndexablePath("/404"), false, "/404 must not be indexable");
@@ -2442,5 +2395,31 @@ describe("Phase 2 Step 6: Security, Privacy, HTTP Headers & Deployment Hardening
       assert.ok(!htmlContent.includes("googletagmanager"), "dist/index.html must not contain googletagmanager");
       assert.ok(!htmlContent.includes("google-analytics"), "dist/index.html must not contain google-analytics");
     }
+  });
+});
+describe("Developer converters moved to NumanX Tools Hub", () => {
+  it("redirects moved pair URLs to the matching hub tool", () => {
+    for (const pair of ["bin-to-dec", "bin-to-hex", "dec-to-bin", "dec-to-hex", "hex-to-bin", "hex-to-dec"]) {
+      assert.deepEqual(resolveMovedPair("number-base", pair), { type: "redirect", url: NUMBER_BASE_TOOL });
+    }
+    for (const pair of ["dec-real-to-fp32", "dec-real-to-fp64", "fp32-to-dec-real", "hex-float-to-fp32"]) {
+      assert.deepEqual(resolveMovedPair("ieee-754", pair), { type: "redirect", url: IEEE_754_TOOL });
+    }
+    assert.deepEqual(resolveMovedPair("typography", "pixel-to-root-em"), { type: "redirect", url: PX_TO_REM_TOOL });
+  });
+  it("returns gone for codes the hub tool does not support", () => {
+    assert.deepEqual(resolveMovedPair("number-base", "bin-to-gray"), { type: "gone" });
+    assert.deepEqual(resolveMovedPair("number-base", "dec-to-bcd"), { type: "gone" });
+  });
+  it("leaves every page that is still in the sitemap alone", () => {
+    for (const { loc } of generateSitemapEntries()) {
+      const [, category, pair] = new URL(loc).pathname.match(/^\/convert\/([^/]+)\/([^/]+)$/) ?? [];
+      if (category) assert.equal(resolveMovedPair(category, pair), null, `${loc} must not redirect`);
+    }
+  });
+  it("redirects the moved category pages in _redirects", () => {
+    const redirects = fs2.readFileSync(path2.resolve(process.cwd(), "public/_redirects"), "utf8");
+    assert.match(redirects, new RegExp(`^/convert/number-base\\s+${NUMBER_BASE_TOOL}\\s+301$`, "m"));
+    assert.match(redirects, new RegExp(`^/convert/ieee-754\\s+${IEEE_754_TOOL}\\s+301$`, "m"));
   });
 });

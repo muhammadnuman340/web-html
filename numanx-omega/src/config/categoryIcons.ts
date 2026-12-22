@@ -4,7 +4,7 @@ import {
   Ruler, LandPlot, FlaskConical, Weight, Thermometer, Clock, Gauge, Rocket, MoveRight,
   CircleGauge, Zap, BatteryCharging, PlugZap, Magnet, AudioWaveform, HardDrive, ArrowDownUp,
   Triangle, Wrench, Fuel, Layers, ChefHat, Shirt, Orbit, Waves, Lightbulb, Droplet, Type,
-  Binary, Cpu, Hash, ChartColumn, Grid3x3, Superscript, GraduationCap, Shapes,
+  Hash, ChartColumn, Grid3x3, Superscript, GraduationCap, Shapes,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -37,8 +37,6 @@ const ICONS: Record<string, LucideIcon> = {
   illuminance: Lightbulb,
   viscosity: Droplet,
   typography: Type,
-  'number-base': Binary,
-  'ieee-754': Cpu,
   'pk-numbering': Hash,
   statistics: ChartColumn,
   'matrix-format': Grid3x3,

@@ -123,18 +123,6 @@ export const CATEGORY_STANDARDS: Record<string, CategoryStandardInfo> = {
     standardsStatement:
       'Viscosity measurement factors conform to ASTM D445 / ISO 3104 petroleum product testing protocols, BIPM SI specifications, and standard rheological tables for Newtonian and non-Newtonian fluids.',
   },
-  'number-base': {
-    aeoCapsule:
-      'Number base conversion calculates positional radix transformations across Binary (Base 2), Octal (Base 8), Decimal (Base 10), and Hexadecimal (Base 16). Governed by IEEE and ANSI/ISO computer science standards, radix conversion translates positional polynomial coefficients into equivalent integer values.',
-    standardsStatement:
-      'Radix transformation algorithms adhere to standard Horner scheme polynomial integer conversion, IEEE Computer Society standards, and ISO/IEC 9899 integer arithmetic specifications.',
-  },
-  'ieee-754': {
-    aeoCapsule:
-      'IEEE-754 floating point conversion analyzes 16-bit half precision (FP16), 32-bit single precision (FP32), and 64-bit double precision (FP64) bitfield representations, breaking numbers into sign bit, biased exponent, and normalized mantissa.',
-    standardsStatement:
-      'Floating-point representation complies strictly with IEEE Std 754-2019 (Standard for Floating-Point Arithmetic), properly encoding subnormal values, exponent bias, signed zeros, and special quantities.',
-  },
   'pk-numbering': {
     aeoCapsule:
       'South Asian numbering conversion translates between the traditional Indian/Pakistani naming system — Hazar (1,000), Lakh (100,000 / 10⁵), Crore (10 Million / 10⁷), Arab (1 Billion / 10⁹), and Kharab (100 Billion / 10¹¹) — and international Million/Billion/Trillion scales.',

@@ -37,13 +37,13 @@ import { getRelatedCategoryIds } from '../src/config/relatedCategories'
 import { LEGAL, STORAGE_KEYS, buildSecurityTxt, getPrivacyPolicy, getTerms, getContactPage } from '../src/config/legal'
 
 describe('Phase 3 Step 5: pSEO Content Differentiation & AEO Answer Quality', () => {
-  test('canonical pair set contains exactly 186 unique pairs across 35 categories', () => {
-    assert.equal(CANONICAL_PAIR_SET.size, 186, 'CANONICAL_PAIR_SET must contain exactly 186 pairs')
+  test('canonical pair set contains exactly 173 unique pairs across 33 categories', () => {
+    assert.equal(CANONICAL_PAIR_SET.size, 173, 'CANONICAL_PAIR_SET must contain exactly 173 pairs')
     assert.ok(isCanonicalPair('length', 'meter-to-feet'), 'meter-to-feet must be canonical')
     assert.ok(!isCanonicalPair('length', 'meter-to-invalid'), 'invalid pair must not be canonical')
   })
 
-  test('all 186 canonical pairs resolve valid units, direct answers, and non-empty metadata', () => {
+  test('all 173 canonical pairs resolve valid units, direct answers, and non-empty metadata', () => {
     let verifiedCount = 0
 
     for (const cat of Categories) {
@@ -108,7 +108,7 @@ describe('Phase 3 Step 5: pSEO Content Differentiation & AEO Answer Quality', ()
       }
     }
 
-    assert.equal(verifiedCount, 186, 'Must have verified all 186 canonical pairs')
+    assert.equal(verifiedCount, 173, 'Must have verified all 173 canonical pairs')
   })
 
   test('every pair slug resolves to two distinct units and no two slugs share a unit pair', () => {
@@ -237,7 +237,7 @@ describe('Phase 3 Step 5: pSEO Content Differentiation & AEO Answer Quality', ()
         verifiedPrerenderCount++
       }
     }
-    assert.equal(verifiedPrerenderCount, 186, 'Must verify all 186 prerendered pair HTML files')
+    assert.equal(verifiedPrerenderCount, 173, 'Must verify all 173 prerendered pair HTML files')
   })
 
   test('prerendered blog posts contain the full article body', () => {

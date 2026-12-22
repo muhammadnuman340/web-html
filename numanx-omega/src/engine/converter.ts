@@ -127,21 +127,6 @@ export function convertStatistics(v: number, from: string, to: string): number {
   return cleanFloat(p * 100, 2)
 }
 
-export function convertNumberBase(v: number, from: string, to: string): number {
-  if (from === to) return cleanFloat(v)
-  let dec = Math.floor(v)
-  if (from === 'bin') {
-    dec = parseInt(String(Math.abs(Math.floor(v))), 2) || 0
-  } else if (from === 'oct') {
-    dec = parseInt(String(Math.abs(Math.floor(v))), 8) || 0
-  }
-
-  if (to === 'dec') return dec
-  if (to === 'bin') return parseInt(dec.toString(2), 10) || 0
-  if (to === 'oct') return parseInt(dec.toString(8), 10) || 0
-  return dec
-}
-
 export function convert(v: number, catId: string, fromId: string, toId: string): number | null {
   const cat = getCategory(catId)
   if (!cat || (v !== 0 && !v) || !Number.isFinite(v)) return null
@@ -150,8 +135,6 @@ export function convert(v: number, catId: string, fromId: string, toId: string):
   if (cat.id === 'fuel') return convertFuel(v, fromId, toId)
   if (cat.id === 'pk-gpa') return convertPkGpa(v, fromId, toId)
   if (cat.id === 'statistics') return convertStatistics(v, fromId, toId)
-  if (cat.id === 'number-base') return convertNumberBase(v, fromId, toId)
-  if (cat.id === 'ieee-754') return 1
   if (cat.id === 'matrix-format') return 1
 
   const fu = getUnit(cat, fromId)
