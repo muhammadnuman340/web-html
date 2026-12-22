@@ -55,7 +55,7 @@ export default function GuidePage() {
           {rel?.categoryName || (content.relatedCat.charAt(0).toUpperCase() + content.relatedCat.slice(1))}
         </Link>
         <span className="opacity-40">/</span>
-        <span className="text-[var(--primary)] font-medium">{rel?.pairLabel || content.slug}</span>
+        <span className="text-[var(--primary)] font-medium">{rel?.externalTools ? rel.title : rel?.pairLabel || content.slug}</span>
       </nav>
 
       {/* Masterclass Header */}
@@ -70,7 +70,7 @@ export default function GuidePage() {
           <span className="text-[13px] opacity-70 bg-[var(--card)] px-2.5 py-1 rounded-full border border-[var(--border)]">
             {content.source ? 'Culinary Standards' : 'NIST & Regional Standard'}
           </span>
-          {rel?.pairLabel && (
+          {rel?.pairLabel && !rel.externalTools && (
             <span className="text-[13px] font-medium text-[var(--text2)] bg-[var(--card)] px-2.5 py-1 rounded-full border border-[var(--border)]">
               Target: {rel.pairLabel}
             </span>
